@@ -32,8 +32,9 @@
  */
 
 @theme inline {
-  --font-script: "Pinyon Script", cursive;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
   --font-caps: "Cinzel", Georgia, serif;
   --color-ice-deep: var(--ice-deep);
   --color-ice-mid: var(--ice-mid);
@@ -186,8 +187,8 @@
 
 
 body {
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
 }
 
 @utility bg-sky {
