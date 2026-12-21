@@ -414,11 +414,6 @@ function Index() {
             <p className="font-caps text-lg font-semibold tracking-[0.25em] text-ink">
               ESPORTE FINO
             </p>
-            <div className="mx-auto mt-5 flex max-w-[240px] overflow-hidden rounded-full border border-white shadow">
-              {["#86A8D8", "#93B8DC", "#A9C6E4", "#DCEBF5"].map((c) => (
-                <span key={c} className="h-8 flex-1" style={{ backgroundColor: c }} />
-              ))}
-            </div>
             <p className="mt-5 text-sm leading-relaxed text-ink">
               <strong>Pedido especial:</strong> por favor,{" "}
               <strong className="underline decoration-ice-deep decoration-2 underline-offset-4">
