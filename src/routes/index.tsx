@@ -724,6 +724,10 @@ function Index() {
               <p className="mx-auto max-w-sm text-sm font-light leading-[1.9] text-ink-soft">
                 Confirme pelo formulário — é rapidinho.
               </p>
+              <p className="mx-auto rounded-full border border-silver bg-white px-6 py-3 text-center text-[11px] font-semibold uppercase tracking-[0.25em] text-navy shadow-frost">
+                Confirme sua presença até{" "}
+                <span className="silver-text">15 de fevereiro de 2027</span>
+              </p>
               <div className="shrink-0">
                 <a
                   href={GOOGLE_FORM_URL}
