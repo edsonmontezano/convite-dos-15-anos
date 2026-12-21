@@ -11,7 +11,7 @@ const MAPS_URL =
 const WHATSAPP_SHARE_URL =
   "https://wa.me/?text=" +
   encodeURIComponent(
-    "Você é nosso convidado para os 15 anos da Manuela Andrade! Sábado, 06/03/2027, às 19h, no Colonial Garden D' Festas e Eventos, em São Gonçalo. Uma noite de neve, música e magia — espero por você!",
+    "Você é nosso convidado para os 15 anos da Manuela Andrade! Sábado, 06/03/2027, às 19h, no Colonial Garden D' Festas e Eventos, em São Gonçalo. Uma noite de neve, música e alegria — espero por você!",
   );
 const GOOGLE_CALENDAR_URL =
   "https://calendar.google.com/calendar/render?" +
@@ -614,7 +614,7 @@ function Index() {
             </div>
 
             <p className="mx-auto mt-10 max-w-md text-sm font-light leading-[1.9] text-white/85">
-              Uma noite de neve, música e magia. Venha celebrar comigo.
+              Uma noite de neve, música e alegria. Venha celebrar comigo.
             </p>
 
             <div aria-hidden className="silver-line mt-12 h-px" />
