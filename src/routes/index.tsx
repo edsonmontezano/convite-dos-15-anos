@@ -549,9 +549,6 @@ function Index() {
 
   const btnDark =
     "inline-block rounded-full border border-silver/70 bg-navy px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white shadow-frost transition duration-300 hover:-translate-y-0.5 hover:bg-navy-soft hover:shadow-lg active:scale-[0.98]";
-  const btnLight =
-    "inline-block rounded-full border border-silver-light/80 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-navy hover:shadow-lg active:scale-[0.98]";
-
   return (
     <div className="relative min-h-screen overflow-x-clip bg-ivory font-sans text-ink">
       {/* ---------- Envelope ---------- */}
@@ -579,8 +576,8 @@ function Index() {
             <button
               type="button"
               onClick={openInvite}
-              aria-label="Abrir o convite"
-              className="relative z-10 mt-12 cursor-pointer border-0 bg-transparent p-0"
+              aria-label="Toque no envelope para abrir o convite"
+              className="relative z-10 mt-12 cursor-pointer touch-manipulation border-0 bg-transparent p-0 [-webkit-tap-highlight-color:transparent]"
             >
               <span className={`envelope envelope-float block ${stage === "opening" ? "is-open" : ""}`}>
                 <span className="envelope-back" />
@@ -601,8 +598,13 @@ function Index() {
               </span>
             </button>
 
-            <button type="button" onClick={openInvite} className={`${btnLight} relative z-10 mt-12`}>
-              Abrir o convite
+            <button
+              type="button"
+              onClick={openInvite}
+              aria-label="Toque no envelope para abrir o convite"
+              className="relative z-10 mt-12 max-w-[92vw] cursor-pointer rounded-full border border-silver-light/80 px-7 py-4 text-sm font-medium tracking-wide text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-navy hover:shadow-lg active:scale-[0.98]"
+            >
+              Toque no envelope para abrir o convite
             </button>
             <p className="relative z-10 mt-5 text-[11px] font-light tracking-wide text-white/70">
               A música começa ao abrir.
@@ -840,11 +842,11 @@ function Index() {
                   Pedido especial
                 </p>
                 <p className="mt-4 text-sm font-light leading-[1.9] text-ink">
-                  Por favor,{" "}
+                  Pedimos, com carinho, que{" "}
                   <strong className="font-semibold text-navy underline decoration-ice-deep decoration-1 underline-offset-4">
-                    não use nenhum tom de azul
+                    evitem tons de azul
                   </strong>
-                  — o azul é a cor da debutante.
+                  : o azul é a cor da debutante e da família nesta noite.
                 </p>
               </div>
             </div>
