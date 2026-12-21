@@ -350,16 +350,21 @@ body {
 .envelope-float {
   animation: envelope-float 4s ease-in-out infinite;
 }
-/* Coração do dia da festa batendo suavemente */
-@keyframes heart-beat {
+/* Floco de neve do dia da festa girando e pulsando suavemente */
+@keyframes flake-pulse {
   0%, 100% { transform: scale(1); }
-  18% { transform: scale(1.14); }
-  36% { transform: scale(1); }
-  54% { transform: scale(1.09); }
-  72% { transform: scale(1); }
+  50% { transform: scale(1.1); }
 }
-.heart-day {
-  animation: heart-beat 1.9s ease-in-out infinite;
+@keyframes flake-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.flake-day {
+  animation: flake-pulse 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+.flake-spin {
+  animation: flake-spin 14s linear infinite;
   transform-origin: center;
 }
 /* Segundos da contagem pulsando a cada tick */
@@ -393,7 +398,8 @@ body {
   }
   .envelope-float,
   .soft-pulse,
-  .heart-day,
+  .flake-day,
+  .flake-spin,
   .tick-pop {
     animation: none;
   }

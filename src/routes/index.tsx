@@ -451,20 +451,43 @@ function CalendarMarch2027() {
         {days.map((d) =>
           d === 6 ? (
             <span key={d} className="grid place-items-center py-1" aria-label="Dia da festa">
-              <span className="heart-day relative grid h-11 w-11 place-items-center">
-                <svg viewBox="0 0 32 30" aria-hidden className="absolute inset-0 h-full w-full drop-shadow-[0_4px_10px_rgb(134_168_216/0.55)]">
+              <span className="flake-day relative grid h-11 w-11 place-items-center">
+                <svg viewBox="0 0 44 44" aria-hidden className="flake-spin absolute inset-0 h-full w-full drop-shadow-[0_4px_10px_rgb(134_168_216/0.55)]">
                   <defs>
-                    <linearGradient id="heart-blue" x1="0" y1="0" x2="1" y2="1">
+                    <linearGradient id="flake-blue" x1="0" y1="0" x2="1" y2="1">
                       <stop offset="0%" stopColor="#93b8dc" />
                       <stop offset="100%" stopColor="#2c4066" />
                     </linearGradient>
                   </defs>
-                  <path
-                    d="M16 28.5C7 21.5 1.5 16.2 1.5 9.8 1.5 5.2 4.9 1.8 9.2 1.8c2.8 0 5.3 1.5 6.8 3.9 1.5-2.4 4-3.9 6.8-3.9 4.3 0 7.7 3.4 7.7 8 0 6.4-5.5 11.7-14.5 18.7Z"
-                    fill="url(#heart-blue)" stroke="#d7dde6" strokeWidth="1.4"
-                  />
+                  <g fill="none" stroke="url(#flake-blue)" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <g transform="rotate(0 22 22)">
+                      <path d="M22 22V3.5M22 9.5 16.8 4.6M22 9.5l5.2-4.9M22 15.5l-4-3.8M22 15.5l4-3.8" />
+                      <circle cx="22" cy="3.5" r="1.5" fill="#d7dde6" stroke="none" />
+                    </g>
+                    <g transform="rotate(60 22 22)">
+                      <path d="M22 22V3.5M22 9.5 16.8 4.6M22 9.5l5.2-4.9M22 15.5l-4-3.8M22 15.5l4-3.8" />
+                      <circle cx="22" cy="3.5" r="1.5" fill="#d7dde6" stroke="none" />
+                    </g>
+                    <g transform="rotate(120 22 22)">
+                      <path d="M22 22V3.5M22 9.5 16.8 4.6M22 9.5l5.2-4.9M22 15.5l-4-3.8M22 15.5l4-3.8" />
+                      <circle cx="22" cy="3.5" r="1.5" fill="#d7dde6" stroke="none" />
+                    </g>
+                    <g transform="rotate(180 22 22)">
+                      <path d="M22 22V3.5M22 9.5 16.8 4.6M22 9.5l5.2-4.9M22 15.5l-4-3.8M22 15.5l4-3.8" />
+                      <circle cx="22" cy="3.5" r="1.5" fill="#d7dde6" stroke="none" />
+                    </g>
+                    <g transform="rotate(240 22 22)">
+                      <path d="M22 22V3.5M22 9.5 16.8 4.6M22 9.5l5.2-4.9M22 15.5l-4-3.8M22 15.5l4-3.8" />
+                      <circle cx="22" cy="3.5" r="1.5" fill="#d7dde6" stroke="none" />
+                    </g>
+                    <g transform="rotate(300 22 22)">
+                      <path d="M22 22V3.5M22 9.5 16.8 4.6M22 9.5l5.2-4.9M22 15.5l-4-3.8M22 15.5l4-3.8" />
+                      <circle cx="22" cy="3.5" r="1.5" fill="#d7dde6" stroke="none" />
+                    </g>
+                  </g>
+                  <circle cx="22" cy="22" r="8.6" fill="url(#flake-blue)" stroke="#d7dde6" strokeWidth="1.3" />
                 </svg>
-                <span className="relative -mt-1 font-caps text-sm font-bold text-white">{d}</span>
+                <span className="relative font-caps text-sm font-bold text-white">{d}</span>
               </span>
             </span>
           ) : (
@@ -599,10 +622,7 @@ function Index() {
             <div aria-hidden className="silver-line mt-5 h-px" />
 
             <ManuelaLogo className="mx-auto mt-10 w-[min(168px,44vw)]" />
-            <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
-              Convidamos você
-            </p>
-            <h2 className="font-script text-glow mt-5 text-[clamp(2.6rem,12vw,5rem)] leading-[1.12]">
+            <h2 className="font-script text-glow mt-8 text-[clamp(2.6rem,12vw,5rem)] leading-[1.12]">
               Manuela
               <br />
               Andrade
@@ -614,8 +634,11 @@ function Index() {
               </p>
               <span aria-hidden className="silver-line h-px w-12" />
             </div>
+            <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.45em] [text-indent:0.45em] text-ice-soft">
+              Convidamos você
+            </p>
 
-            <p className="mx-auto mt-10 max-w-md text-sm font-light leading-[1.9] text-white/85">
+            <p className="mx-auto mt-6 max-w-md text-sm font-light leading-[1.9] text-white/85">
               Uma noite de neve, música e alegria. Venha celebrar comigo.
             </p>
 
