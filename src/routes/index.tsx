@@ -124,18 +124,18 @@ function SectionHead({
   dark?: boolean;
 }) {
   return (
-    <div>
-      <div className="flex items-center gap-4">
-        <span className={`font-caps text-sm tracking-[0.2em] ${dark ? "text-ice-soft" : "text-ice-deep"}`}>
+    <div className="text-center">
+      <div className="flex flex-col items-center gap-3">
+        <span className="silver-text font-caps text-base font-bold tracking-[0.2em]">
           {num}
         </span>
-        <span aria-hidden className={`h-px flex-1 ${dark ? "bg-white/25" : "bg-ink/15"}`} />
+        <span aria-hidden className="silver-line h-px w-28" />
         <span className={`text-[10px] font-semibold uppercase tracking-[0.35em] ${dark ? "text-white/70" : "text-ink-soft"}`}>
           {label}
         </span>
       </div>
       <h2
-        className={`font-caps mt-6 text-[clamp(1.7rem,7vw,2.6rem)] font-semibold uppercase leading-[1.15] tracking-[0.08em] ${
+        className={`font-caps mt-6 text-center text-[clamp(1.7rem,7vw,2.6rem)] font-semibold uppercase leading-[1.15] tracking-[0.08em] ${
           dark ? "text-white" : "text-navy"
         }`}
       >
@@ -149,12 +149,12 @@ function CalendarMarch2027() {
   // Março/2027: dia 1 cai numa segunda-feira; semana começando no domingo => 1 casa vazia.
   const days = Array.from({ length: 31 }, (_, i) => i + 1);
   return (
-    <div className="rounded-3xl border border-ink/10 bg-white px-5 py-6 shadow-frost sm:px-8">
-      <div className="flex items-baseline justify-between">
+    <div className="rounded-3xl border border-silver bg-white ring-1 ring-silver-light/70 px-5 py-6 shadow-frost sm:px-8">
+      <div className="flex items-baseline justify-center gap-4 text-center">
         <p className="font-caps text-base font-semibold uppercase tracking-[0.3em] text-navy">Março</p>
         <p className="font-caps text-base tracking-[0.3em] text-ink-soft">2027</p>
       </div>
-      <div aria-hidden className="mt-4 h-px bg-ink/15" />
+      <div aria-hidden className="silver-line mt-4 h-px" />
       <div className="mt-4 grid grid-cols-7 text-center">
         {["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => (
           <span key={i} className="pb-2 text-[10px] font-semibold uppercase tracking-[0.25em] text-ink-soft">
@@ -175,7 +175,7 @@ function CalendarMarch2027() {
                   </defs>
                   <path
                     d="M16 28.5C7 21.5 1.5 16.2 1.5 9.8 1.5 5.2 4.9 1.8 9.2 1.8c2.8 0 5.3 1.5 6.8 3.9 1.5-2.4 4-3.9 6.8-3.9 4.3 0 7.7 3.4 7.7 8 0 6.4-5.5 11.7-14.5 18.7Z"
-                    fill="url(#heart-blue)"
+                    fill="url(#heart-blue)" stroke="#d7dde6" strokeWidth="1.4"
                   />
                 </svg>
                 <span className="relative -mt-1 font-caps text-sm font-bold text-white">{d}</span>
@@ -188,7 +188,7 @@ function CalendarMarch2027() {
           ),
         )}
       </div>
-      <div aria-hidden className="mt-2 h-px bg-ink/15" />
+      <div aria-hidden className="silver-line mt-2 h-px" />
       <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-ink-soft">
         Sábado · 6 de março · 19h
       </p>
@@ -237,9 +237,9 @@ function Index() {
   const gifts = ["Perfumes", "Maquiagem", "Bolsas", "Acessórios", "Livros", "Pix (a definir)"];
 
   const btnDark =
-    "inline-block rounded-full bg-navy px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white shadow-frost transition duration-300 hover:-translate-y-0.5 hover:bg-navy-soft hover:shadow-lg active:scale-[0.98]";
+    "inline-block rounded-full border border-silver/70 bg-navy px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white shadow-frost transition duration-300 hover:-translate-y-0.5 hover:bg-navy-soft hover:shadow-lg active:scale-[0.98]";
   const btnLight =
-    "inline-block rounded-full border border-white/60 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-navy hover:shadow-lg active:scale-[0.98]";
+    "inline-block rounded-full border border-silver-light/80 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-navy hover:shadow-lg active:scale-[0.98]";
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-ivory font-sans text-ink">
@@ -252,12 +252,12 @@ function Index() {
           style={stage === "opening" ? { transitionDelay: "1s" } : undefined}
         >
           <Snowfall count={46} />
-          <div aria-hidden className="pointer-events-none absolute inset-4 border border-white/20 sm:inset-6" />
+          <div aria-hidden className="pointer-events-none absolute inset-4 border border-silver-light/50 sm:inset-6" />
           <div className="relative z-10 flex flex-col items-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
               Você recebeu um convite
             </p>
-            <div aria-hidden className="mt-6 h-px w-16 bg-ice-soft/60" />
+            <div aria-hidden className="mt-6 silver-line h-px w-20" />
             <h1 className="font-script mt-6 text-[clamp(2.1rem,9vw,3.6rem)] leading-[1.15] text-white">
               Manuela Andrade
             </h1>
@@ -275,7 +275,7 @@ function Index() {
                 <span className="envelope-back" />
                 <span className="envelope-letter flex flex-col items-center justify-center gap-2 px-4">
                   <span className="font-script text-2xl text-navy">Manuela</span>
-                  <span aria-hidden className="h-px w-10 bg-ink/25" />
+                  <span aria-hidden className="silver-line h-px w-12" />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.4em] text-ink-soft">
                     06 · 03 · 2027
                   </span>
@@ -303,14 +303,14 @@ function Index() {
       {/* ---------- Convite: One-Page editorial ---------- */}
       <main ref={mainRef} className="relative">
         {/* Hero tipográfico */}
-        <section className="relative overflow-hidden bg-soft-night px-6 pb-20 pt-14 text-white sm:px-10">
+        <section className="relative overflow-hidden bg-soft-night px-6 pb-20 pt-14 text-center text-white sm:px-10">
           <Snowfall count={40} />
           <div className="relative z-10 mx-auto max-w-2xl">
-            <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.35em] text-white/70">
-              <span>Convite</span>
+            <div className="flex items-center justify-center gap-4 text-[10px] font-semibold uppercase tracking-[0.35em] text-white/70">
+              <span>Convite</span><span aria-hidden className="text-silver-light">✦</span>
               <span>06 · 03 · 2027</span>
             </div>
-            <div aria-hidden className="mt-5 h-px bg-white/25" />
+            <div aria-hidden className="silver-line mt-5 h-px" />
 
             <p className="mt-14 text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
               Com muita alegria, convidamos você
@@ -320,18 +320,19 @@ function Index() {
               <br />
               Andrade
             </h2>
-            <div className="mt-8 flex items-center gap-4">
-              <span aria-hidden className="h-px w-12 bg-ice-soft/70" />
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <span aria-hidden className="silver-line h-px w-12" />
               <p className="font-caps text-base uppercase tracking-[0.5em]">Meus 15 anos</p>
+              <span aria-hidden className="silver-line h-px w-12" />
             </div>
 
-            <p className="mt-10 max-w-md text-sm font-light leading-[1.9] text-white/85">
+            <p className="mx-auto mt-10 max-w-md text-sm font-light leading-[1.9] text-white/85">
               Como a neve que cai suave e transforma tudo em magia, chegou o momento
               de celebrar um novo capítulo. Venha viver essa noite comigo.
             </p>
 
-            <div aria-hidden className="mt-12 h-px bg-white/25" />
-            <div className="mt-6 grid grid-cols-3 gap-4 text-left">
+            <div aria-hidden className="silver-line mt-12 h-px" />
+            <div className="mt-6 grid grid-cols-3 gap-4 text-center">
               <div>
                 <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/60">Data</p>
                 <p className="font-caps mt-2 text-sm tracking-[0.15em]">06.03.2027</p>
@@ -352,7 +353,7 @@ function Index() {
         </section>
 
         {/* 01 — Save the Date */}
-        <section className="reveal px-6 py-20 sm:px-10">
+        <section className="reveal px-6 py-20 text-center sm:px-10">
           <div className="mx-auto max-w-2xl">
             <SectionHead num="01" label="Reserve esta data" title="Save the Date" />
             <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:items-start">
@@ -371,7 +372,7 @@ function Index() {
                     É hoje. Venha celebrar conosco.
                   </p>
                 ) : (
-                  <div className="mt-4 grid grid-cols-4 border-y border-ink/15">
+                  <div className="mt-4 grid grid-cols-4 border-y border-silver">
                     {[
                       { v: countdown.days, l: "dias" },
                       { v: countdown.hours, l: "horas" },
@@ -380,7 +381,7 @@ function Index() {
                     ].map((u, i) => (
                       <div
                         key={u.l}
-                        className={`py-4 text-center ${i > 0 ? "border-l border-ink/15" : ""}`}
+                        className={`py-4 text-center ${i > 0 ? "border-l border-silver/70" : ""}`}
                       >
                         <p
                           key={u.l === "seg" ? u.v : undefined}
@@ -403,7 +404,7 @@ function Index() {
         </section>
 
         {/* 02 — Local */}
-        <section className="reveal bg-soft-alt px-6 py-20 sm:px-10">
+        <section className="reveal bg-soft-alt px-6 py-20 text-center sm:px-10">
           <div className="mx-auto max-w-2xl">
             <SectionHead num="02" label="Onde será" title="O Local" />
             <div className="mt-10 grid gap-10 sm:grid-cols-2">
@@ -421,7 +422,7 @@ function Index() {
                   Ao lado do Clube Mauá
                 </p>
               </div>
-              <div className="sm:border-l sm:border-ink/15 sm:pl-10">
+              <div className="sm:border-l sm:border-silver sm:pl-10">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
                   Quando
                 </p>
@@ -439,11 +440,11 @@ function Index() {
         </section>
 
         {/* 03 — Confirmação */}
-        <section className="reveal px-6 py-20 sm:px-10">
+        <section className="reveal px-6 py-20 text-center sm:px-10">
           <div className="mx-auto max-w-2xl">
             <SectionHead num="03" label="Sua presença é essencial" title="Confirme sua Presença" />
-            <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-              <p className="max-w-sm text-sm font-light leading-[1.9] text-ink-soft">
+            <div className="mt-8 flex flex-col items-center gap-8 text-center">
+              <p className="mx-auto max-w-sm text-sm font-light leading-[1.9] text-ink-soft">
                 Para organizarmos tudo com carinho, confirme sua presença pelo
                 formulário. É rápido e nos ajuda muito.
               </p>
@@ -468,20 +469,20 @@ function Index() {
         </section>
 
         {/* 04 — Presentes */}
-        <section className="reveal bg-soft-alt px-6 py-20 sm:px-10">
+        <section className="reveal bg-soft-alt px-6 py-20 text-center sm:px-10">
           <div className="mx-auto max-w-2xl">
             <SectionHead num="04" label="Se quiser presentear" title="Dica de Presente" />
-            <p className="mt-8 max-w-md text-sm font-light leading-[1.9] text-ink-soft">
+            <p className="mx-auto mt-8 max-w-md text-sm font-light leading-[1.9] text-ink-soft">
               Sua presença já é o maior presente. Mas, se quiser presentear,
               estas são sugestões que a Manuela vai amar:
             </p>
-            <ol className="mt-8 border-t border-ink/15">
+            <ol className="mt-8 border-t border-silver">
               {gifts.map((g, i) => (
                 <li
                   key={g}
-                  className="flex items-baseline gap-5 border-b border-ink/15 py-4 transition duration-300 hover:translate-x-1.5"
+                  className="flex items-baseline justify-center gap-5 border-b border-silver/80 py-4 text-center transition duration-300 hover:-translate-y-0.5"
                 >
-                  <span className="font-caps text-xs tracking-[0.2em] text-ice-deep">
+                  <span className="silver-text font-caps text-xs font-bold tracking-[0.2em]">
                     {pad(i + 1)}
                   </span>
                   <span className="font-caps text-base uppercase tracking-[0.12em] text-navy">
@@ -490,7 +491,7 @@ function Index() {
                 </li>
               ))}
             </ol>
-            <div className="mt-10 rounded-r-3xl border-l-2 border-navy bg-white px-6 py-5 shadow-frost">
+            <div className="mt-10 mx-auto max-w-xl rounded-3xl border border-silver bg-white px-6 py-5 text-center shadow-frost ring-1 ring-silver-light/70">
               <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
                 Um pedido com carinho
               </p>
@@ -503,7 +504,7 @@ function Index() {
         </section>
 
         {/* 05 — Dress code */}
-        <section className="reveal px-6 py-20 sm:px-10">
+        <section className="reveal px-6 py-20 text-center sm:px-10">
           <div className="mx-auto max-w-2xl">
             <SectionHead num="05" label="Como se vestir" title="Dress Code" />
             <div className="mt-10 grid gap-10 sm:grid-cols-2">
@@ -513,14 +514,14 @@ function Index() {
                   <br />
                   Fino
                 </p>
-                <p className="mt-6 max-w-sm text-sm font-light leading-[1.9] text-ink-soft">
+                <p className="mx-auto mt-6 max-w-sm text-sm font-light leading-[1.9] text-ink-soft">
                   Sugerimos traje{" "}
                   <strong className="font-semibold text-navy">esporte fino</strong>, que é
                   ideal para este dia especial. Assim, todos poderão se sentir
                   confortáveis e em sintonia com a festa.
                 </p>
               </div>
-              <div className="sm:border-l sm:border-ink/15 sm:pl-10">
+              <div className="sm:border-l sm:border-silver sm:pl-10">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
                   Pedido especial
                 </p>
@@ -546,7 +547,7 @@ function Index() {
             <p className="font-script text-glow mt-8 text-[clamp(2.4rem,11vw,4.2rem)] leading-[1.15]">
               Espero por você
             </p>
-            <div aria-hidden className="mx-auto mt-10 h-px w-16 bg-ice-soft/60" />
+            <div aria-hidden className="mx-auto mt-10 silver-line h-px w-20" />
             <p className="font-caps mt-8 text-sm uppercase tracking-[0.4em]">
               06 · 03 · 2027 — 19h
             </p>
@@ -558,7 +559,7 @@ function Index() {
         </section>
 
         <footer className="bg-ivory px-6 py-8">
-          <div className="mx-auto flex max-w-2xl items-center justify-between text-[9px] font-semibold uppercase tracking-[0.3em] text-ink-soft">
+          <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-[9px] font-semibold uppercase tracking-[0.3em] text-ink-soft">
             <span>Convite digital</span>
             <span>Prévia para aprovação da debutante</span>
           </div>
@@ -581,7 +582,7 @@ function Index() {
           type="button"
           onClick={toggleMusic}
           aria-label={isPlaying ? "Pausar música" : "Tocar música"}
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full border border-white/40 bg-navy/95 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-white shadow-frost backdrop-blur transition hover:bg-navy-soft active:scale-[0.98]"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full border border-silver-light/80 bg-navy/95 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-white shadow-frost backdrop-blur transition hover:bg-navy-soft active:scale-[0.98]"
           style={{ marginBottom: "env(safe-area-inset-bottom)" }}
         >
           <span aria-hidden className="text-[11px] leading-none">{isPlaying ? "❚❚" : "▶"}</span>
