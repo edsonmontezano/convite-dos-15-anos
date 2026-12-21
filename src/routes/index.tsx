@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 // TODO(Edson): troque "#" pelo link real do formulário do Google quando ele estiver pronto.
-const GOOGLE_FORM_URL = "#";
+const GOOGLE_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdhIG4-lh5q4EFeN1uglqIeOIKoPkOd-zK8IErKi2pt6zMWrg/viewform?usp=publish-editor";
 const MAPS_URL =
   "https://www.google.com/maps/dir/?api=1&destination=" +
   encodeURIComponent("Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ");
@@ -726,18 +727,12 @@ function Index() {
               <div className="shrink-0">
                 <a
                   href={GOOGLE_FORM_URL}
-                  {...(GOOGLE_FORM_URL !== "#"
-                    ? { target: "_blank", rel: "noreferrer" }
-                    : { onClick: (e: React.MouseEvent) => e.preventDefault() })}
+                  target="_blank"
+                  rel="noreferrer"
                   className={btnDark}
                 >
                   Confirmar presença
                 </a>
-                {GOOGLE_FORM_URL === "#" && (
-                  <p className="mt-3 text-[11px] font-light text-ink-soft">
-                    Link do formulário em breve — prévia para aprovação.
-                  </p>
-                )}
               </div>
               <a
                 href={WHATSAPP_SHARE_URL}
