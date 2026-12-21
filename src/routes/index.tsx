@@ -36,8 +36,8 @@ const UBER_URL =
     "dropoff[formatted_address]":
       "Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ",
   }).toString();
-// TODO(Edson): troque "#" pelo link do formulário do mural quando ele estiver pronto.
-const MURAL_FORM_URL = "#";
+const MURAL_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeNrLIPPsiYqxb4aPBzt4ZKD8L7YxJ_WlOcuZT8H7P5UKh5cQ/viewform?usp=publish-editor";
 const MUSIC_SRC = "/love-story-piano-cover.mp3";
 const PARTY_DATE = new Date("2027-03-06T19:00:00-03:00");
 
@@ -917,10 +917,8 @@ function Index() {
             </div>
             <a
               href={MURAL_FORM_URL}
-              onClick={(e) => {
-                if (MURAL_FORM_URL === "#") e.preventDefault();
-              }}
-              aria-disabled={MURAL_FORM_URL === "#"}
+              target="_blank"
+              rel="noopener noreferrer"
               className={`${btnDark} mt-10`}
             >
               Deixar um recado
