@@ -29,18 +29,18 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-/* Neve discreta: poucos pontos, detalhe sutil de fundo. */
+/* Neve suave: um pouco mais presente, com brilho discreto. */
 function Snowfall({ count = 26 }: { count?: number }) {
   const flakes = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => ({
         id: i,
         left: Math.random() * 100,
-        size: 2 + Math.random() * 3,
+        size: 2 + Math.random() * 3.5,
         duration: 14 + Math.random() * 14,
         delay: -Math.random() * 20,
         drift: -14 + Math.random() * 28,
-        opacity: 0.25 + Math.random() * 0.4,
+        opacity: 0.35 + Math.random() * 0.45,
       })),
     [count],
   );
@@ -65,7 +65,7 @@ function Snowfall({ count = 26 }: { count?: number }) {
       ))}
       <style>{`
         .snowfall{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-        .snowflake{position:absolute;top:-4%;border-radius:9999px;background:#fff;animation-name:snow-fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+        .snowflake{position:absolute;top:-4%;border-radius:9999px;background:#fff;box-shadow:0 0 6px rgb(255 255 255/.8);animation-name:snow-fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
         @keyframes snow-fall{0%{transform:translate3d(0,-5vh,0)}100%{transform:translate3d(var(--drift,0),112vh,0)}}
         @media (prefers-reduced-motion: reduce){.snowflake{animation:none;display:none}}
       `}</style>
@@ -149,7 +149,7 @@ function CalendarMarch2027() {
   // Março/2027: dia 1 cai numa segunda-feira; semana começando no domingo => 1 casa vazia.
   const days = Array.from({ length: 31 }, (_, i) => i + 1);
   return (
-    <div className="border border-ink/15 bg-white px-5 py-6 sm:px-8">
+    <div className="rounded-3xl border border-ink/10 bg-white px-5 py-6 shadow-frost sm:px-8">
       <div className="flex items-baseline justify-between">
         <p className="font-caps text-base font-semibold uppercase tracking-[0.3em] text-navy">Março</p>
         <p className="font-caps text-base tracking-[0.3em] text-ink-soft">2027</p>
@@ -164,9 +164,21 @@ function CalendarMarch2027() {
         <span />
         {days.map((d) =>
           d === 6 ? (
-            <span key={d} className="grid place-items-center py-1">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-navy font-caps text-sm font-bold text-white ring-1 ring-navy ring-offset-2 ring-offset-white">
-                {d}
+            <span key={d} className="grid place-items-center py-1" aria-label="Dia da festa">
+              <span className="heart-day relative grid h-11 w-11 place-items-center">
+                <svg viewBox="0 0 32 30" aria-hidden className="absolute inset-0 h-full w-full drop-shadow-[0_4px_10px_rgb(134_168_216/0.55)]">
+                  <defs>
+                    <linearGradient id="heart-blue" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#93b8dc" />
+                      <stop offset="100%" stopColor="#2c4066" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M16 28.5C7 21.5 1.5 16.2 1.5 9.8 1.5 5.2 4.9 1.8 9.2 1.8c2.8 0 5.3 1.5 6.8 3.9 1.5-2.4 4-3.9 6.8-3.9 4.3 0 7.7 3.4 7.7 8 0 6.4-5.5 11.7-14.5 18.7Z"
+                    fill="url(#heart-blue)"
+                  />
+                </svg>
+                <span className="relative -mt-1 font-caps text-sm font-bold text-white">{d}</span>
               </span>
             </span>
           ) : (
@@ -225,21 +237,21 @@ function Index() {
   const gifts = ["Perfumes", "Maquiagem", "Bolsas", "Acessórios", "Livros", "Pix (a definir)"];
 
   const btnDark =
-    "inline-block bg-navy px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white transition hover:bg-navy-soft active:scale-[0.98]";
+    "inline-block rounded-full bg-navy px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white shadow-frost transition duration-300 hover:-translate-y-0.5 hover:bg-navy-soft hover:shadow-lg active:scale-[0.98]";
   const btnLight =
-    "inline-block border border-white/60 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white transition hover:bg-white hover:text-navy active:scale-[0.98]";
+    "inline-block rounded-full border border-white/60 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-navy hover:shadow-lg active:scale-[0.98]";
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-ivory font-sans text-ink">
       {/* ---------- Envelope ---------- */}
       {stage !== "open" && (
         <div
-          className={`envelope-screen fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy px-6 text-center ${
+          className={`envelope-screen fixed inset-0 z-50 flex flex-col items-center justify-center bg-soft-night px-6 text-center ${
             stage === "opening" ? "is-leaving" : ""
           }`}
           style={stage === "opening" ? { transitionDelay: "1s" } : undefined}
         >
-          <Snowfall count={30} />
+          <Snowfall count={46} />
           <div aria-hidden className="pointer-events-none absolute inset-4 border border-white/20 sm:inset-6" />
           <div className="relative z-10 flex flex-col items-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
@@ -259,7 +271,7 @@ function Index() {
               aria-label="Abrir o convite"
               className="relative z-10 mt-12 cursor-pointer border-0 bg-transparent p-0"
             >
-              <span className={`envelope block ${stage === "opening" ? "is-open" : ""}`}>
+              <span className={`envelope envelope-float block ${stage === "opening" ? "is-open" : ""}`}>
                 <span className="envelope-back" />
                 <span className="envelope-letter flex flex-col items-center justify-center gap-2 px-4">
                   <span className="font-script text-2xl text-navy">Manuela</span>
@@ -291,8 +303,8 @@ function Index() {
       {/* ---------- Convite: One-Page editorial ---------- */}
       <main ref={mainRef} className="relative">
         {/* Hero tipográfico */}
-        <section className="relative overflow-hidden bg-navy px-6 pb-20 pt-14 text-white sm:px-10">
-          <Snowfall count={26} />
+        <section className="relative overflow-hidden bg-soft-night px-6 pb-20 pt-14 text-white sm:px-10">
+          <Snowfall count={40} />
           <div className="relative z-10 mx-auto max-w-2xl">
             <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.35em] text-white/70">
               <span>Convite</span>
@@ -303,7 +315,7 @@ function Index() {
             <p className="mt-14 text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
               Com muita alegria, convidamos você
             </p>
-            <h2 className="font-script mt-5 text-[clamp(2.6rem,12vw,5rem)] leading-[1.12]">
+            <h2 className="font-script text-glow mt-5 text-[clamp(2.6rem,12vw,5rem)] leading-[1.12]">
               Manuela
               <br />
               Andrade
@@ -370,7 +382,12 @@ function Index() {
                         key={u.l}
                         className={`py-4 text-center ${i > 0 ? "border-l border-ink/15" : ""}`}
                       >
-                        <p className="font-caps text-[clamp(1.3rem,6vw,2rem)] font-semibold text-navy">
+                        <p
+                          key={u.l === "seg" ? u.v : undefined}
+                          className={`font-caps text-[clamp(1.3rem,6vw,2rem)] font-semibold text-navy ${
+                            u.l === "seg" ? "tick-pop" : ""
+                          }`}
+                        >
                           {pad(u.v)}
                         </p>
                         <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.3em] text-ink-soft">
@@ -386,7 +403,7 @@ function Index() {
         </section>
 
         {/* 02 — Local */}
-        <section className="reveal bg-ice-pale px-6 py-20 sm:px-10">
+        <section className="reveal bg-soft-alt px-6 py-20 sm:px-10">
           <div className="mx-auto max-w-2xl">
             <SectionHead num="02" label="Onde será" title="O Local" />
             <div className="mt-10 grid gap-10 sm:grid-cols-2">
@@ -451,7 +468,7 @@ function Index() {
         </section>
 
         {/* 04 — Presentes */}
-        <section className="reveal bg-ice-pale px-6 py-20 sm:px-10">
+        <section className="reveal bg-soft-alt px-6 py-20 sm:px-10">
           <div className="mx-auto max-w-2xl">
             <SectionHead num="04" label="Se quiser presentear" title="Dica de Presente" />
             <p className="mt-8 max-w-md text-sm font-light leading-[1.9] text-ink-soft">
@@ -462,7 +479,7 @@ function Index() {
               {gifts.map((g, i) => (
                 <li
                   key={g}
-                  className="flex items-baseline gap-5 border-b border-ink/15 py-4"
+                  className="flex items-baseline gap-5 border-b border-ink/15 py-4 transition duration-300 hover:translate-x-1.5"
                 >
                   <span className="font-caps text-xs tracking-[0.2em] text-ice-deep">
                     {pad(i + 1)}
@@ -473,7 +490,7 @@ function Index() {
                 </li>
               ))}
             </ol>
-            <div className="mt-10 border-l-2 border-navy bg-white px-6 py-5">
+            <div className="mt-10 rounded-r-3xl border-l-2 border-navy bg-white px-6 py-5 shadow-frost">
               <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
                 Um pedido com carinho
               </p>
@@ -496,6 +513,12 @@ function Index() {
                   <br />
                   Fino
                 </p>
+                <p className="mt-6 max-w-sm text-sm font-light leading-[1.9] text-ink-soft">
+                  Sugerimos traje{" "}
+                  <strong className="font-semibold text-navy">esporte fino</strong>, que é
+                  ideal para este dia especial. Assim, todos poderão se sentir
+                  confortáveis e em sintonia com a festa.
+                </p>
               </div>
               <div className="sm:border-l sm:border-ink/15 sm:pl-10">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
@@ -514,13 +537,13 @@ function Index() {
         </section>
 
         {/* Encerramento */}
-        <section className="relative overflow-hidden bg-navy px-6 py-24 text-white sm:px-10">
-          <Snowfall count={26} />
+        <section className="relative overflow-hidden bg-soft-night px-6 py-24 text-white sm:px-10">
+          <Snowfall count={40} />
           <div className="relative z-10 mx-auto max-w-2xl text-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
               Manuela Andrade · 15 anos
             </p>
-            <p className="font-script mt-8 text-[clamp(2.4rem,11vw,4.2rem)] leading-[1.15]">
+            <p className="font-script text-glow mt-8 text-[clamp(2.4rem,11vw,4.2rem)] leading-[1.15]">
               Espero por você
             </p>
             <div aria-hidden className="mx-auto mt-10 h-px w-16 bg-ice-soft/60" />
@@ -558,7 +581,7 @@ function Index() {
           type="button"
           onClick={toggleMusic}
           aria-label={isPlaying ? "Pausar música" : "Tocar música"}
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 border border-white/40 bg-navy/95 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-white shadow-frost backdrop-blur transition hover:bg-navy-soft active:scale-[0.98]"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full border border-white/40 bg-navy/95 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-white shadow-frost backdrop-blur transition hover:bg-navy-soft active:scale-[0.98]"
           style={{ marginBottom: "env(safe-area-inset-bottom)" }}
         >
           <span aria-hidden className="text-[11px] leading-none">{isPlaying ? "❚❚" : "▶"}</span>

@@ -141,6 +141,9 @@
   --gradient-sky: linear-gradient(180deg, var(--ice-deep) 0%, var(--ice-mid) 38%, var(--ice-soft) 72%, var(--ice-pale) 100%);
   --gradient-frost: linear-gradient(180deg, var(--ice-pale) 0%, var(--ice-soft) 100%);
   --gradient-night: linear-gradient(180deg, oklch(0.56 0.1 260) 0%, var(--ice-deep) 55%, var(--ice-soft) 100%);
+  /* Editorial suavizado: azul profundo com respiro de luz, sem perder elegância */
+  --gradient-soft-night: radial-gradient(120% 90% at 50% 0%, oklch(0.42 0.09 258) 0%, var(--navy) 55%, oklch(0.22 0.065 262) 100%);
+  --gradient-soft-alt: linear-gradient(180deg, var(--ice-pale) 0%, color-mix(in oklab, var(--ice-soft) 45%, white) 100%);
   --shadow-frost: 0 20px 50px -20px color-mix(in oklab, var(--ink) 45%, transparent);
   --shadow-glow: 0 0 40px color-mix(in oklab, var(--frost) 80%, transparent);
 }
@@ -207,6 +210,12 @@ body {
 @utility bg-night {
   background-image: var(--gradient-night);
 }
+@utility bg-soft-night {
+  background-image: var(--gradient-soft-night);
+}
+@utility bg-soft-alt {
+  background-image: var(--gradient-soft-alt);
+}
 @utility shadow-frost {
   box-shadow: var(--shadow-frost);
 }
@@ -220,11 +229,11 @@ body {
   backdrop-filter: blur(10px);
 }
 
-/* Revelar ao rolar */
+/* Revelar ao rolar: entrada suave e visível */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.9s ease, transform 0.9s ease;
+  transform: translateY(26px) scale(0.995);
+  transition: opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1), transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -326,6 +335,27 @@ body {
 .envelope-float {
   animation: envelope-float 4s ease-in-out infinite;
 }
+/* Coração do dia da festa batendo suavemente */
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.14); }
+  36% { transform: scale(1); }
+  54% { transform: scale(1.09); }
+  72% { transform: scale(1); }
+}
+.heart-day {
+  animation: heart-beat 1.9s ease-in-out infinite;
+  transform-origin: center;
+}
+/* Segundos da contagem pulsando a cada tick */
+@keyframes tick-pop {
+  0% { transform: scale(1.18); opacity: 0.55; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.tick-pop {
+  display: inline-block;
+  animation: tick-pop 0.45s ease-out;
+}
 @keyframes soft-pulse {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
@@ -347,7 +377,9 @@ body {
     transform: none;
   }
   .envelope-float,
-  .soft-pulse {
+  .soft-pulse,
+  .heart-day,
+  .tick-pop {
     animation: none;
   }
 }
