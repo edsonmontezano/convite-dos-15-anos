@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 
 // TODO(Edson): troque "#" pelo link real do formulário do Google quando ele estiver pronto.
 const GOOGLE_FORM_URL =
@@ -24,6 +24,20 @@ const GOOGLE_CALENDAR_URL =
     location:
       "Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ",
   }).toString();
+const WAZE_URL =
+  "https://waze.com/ul?q=" +
+  encodeURIComponent("Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ") +
+  "&navigate=yes";
+const UBER_URL =
+  "https://m.uber.com/ul/?" +
+  new URLSearchParams({
+    action: "setPickup",
+    pickup: "my_location",
+    "dropoff[formatted_address]":
+      "Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ",
+  }).toString();
+// TODO(Edson): troque "#" pelo link do formulário do mural quando ele estiver pronto.
+const MURAL_FORM_URL = "#";
 const MUSIC_SRC = "/love-story-piano-cover.mp3";
 const PARTY_DATE = new Date("2027-03-06T19:00:00-03:00");
 
@@ -91,7 +105,7 @@ function Snowfall({ count = 26 }: { count?: number }) {
               animationDuration: `${f.duration}s`,
               animationDelay: `${f.delay}s`,
               "--drift": `${f.drift}px`,
-            } as React.CSSProperties
+            } as CSSProperties
           }
         />
       ))}
@@ -594,7 +608,24 @@ function Index() {
                 <span className="envelope-flap-wrap">
                   <span className="envelope-flap" />
                 </span>
-                <span className="envelope-seal"><ManuelaLogo className="h-[88%] w-[88%]" /></span>
+                <span className="envelope-seal">
+                  <span aria-hidden className="seal-branches" />
+                  <ManuelaLogo className="relative z-10 h-[82%] w-[82%]" />
+                  <span aria-hidden className="seal-particles">
+                    {Array.from({ length: 16 }, (_, i) => (
+                      <i
+                        key={i}
+                        style={
+                          {
+                            "--a": `${i * 22.5}deg`,
+                            "--d": `${44 + (i % 4) * 13}px`,
+                            "--delay": `${(i % 5) * 0.035}s`,
+                          } as CSSProperties
+                        }
+                      />
+                    ))}
+                  </span>
+                </span>
               </span>
             </button>
 
@@ -738,9 +769,17 @@ function Index() {
                 <br />
                 Ao lado do Clube Mauá
               </p>
-              <a href={MAPS_URL} target="_blank" rel="noreferrer" className={`${btnDark} mt-8`}>
-                Traçar rota até lá
-              </a>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a href={MAPS_URL} target="_blank" rel="noreferrer" className={btnDark}>
+                  Traçar rota até lá
+                </a>
+                <a href={WAZE_URL} target="_blank" rel="noreferrer" className={btnDark}>
+                  Abrir no Waze
+                </a>
+                <a href={UBER_URL} target="_blank" rel="noreferrer" className={btnDark}>
+                  Pedir Uber até o local
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -850,6 +889,42 @@ function Index() {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+                {/* 06 — Mural de recados */}
+        <section className="reveal bg-soft-alt px-6 py-20 text-center sm:px-10">
+          <div className="mx-auto max-w-3xl">
+            <SectionHead num="06" label="Livro de memórias" title="Mural de Recados" />
+            <p className="mx-auto mt-8 max-w-md text-sm font-light leading-[1.9] text-ink-soft">
+              Deixe um recado carinhoso para a Manu. As mensagens aprovadas pela
+              família aparecerão neste mural.
+            </p>
+            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              {[
+                "Deixe aqui seu recado para a Manu",
+                "As mensagens aprovadas aparecerão neste mural",
+                "Um voto de parabéns para guardar com carinho",
+              ].map((text) => (
+                <article
+                  key={text}
+                  className="glass-card rounded-3xl px-5 py-8 text-center"
+                >
+                  <p aria-hidden className="text-silver-deep">✦</p>
+                  <p className="mt-3 text-sm font-light leading-[1.9] text-ink">{text}</p>
+                </article>
+              ))}
+            </div>
+            <a
+              href={MURAL_FORM_URL}
+              onClick={(e) => {
+                if (MURAL_FORM_URL === "#") e.preventDefault();
+              }}
+              aria-disabled={MURAL_FORM_URL === "#"}
+              className={`${btnDark} mt-10`}
+            >
+              Deixar um recado
+            </a>
           </div>
         </section>
 

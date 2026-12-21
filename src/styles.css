@@ -320,17 +320,60 @@ body {
   left: 50%;
   top: 58%;
   z-index: 5;
-  width: 20%;
+  width: 21%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  border-radius: 9999px;
+  /* Lacre de cera prateado, levemente irregular */
+  border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
   display: grid;
   place-items: center;
-  font-size: 1.05rem;
-  color: var(--frost);
-  background: radial-gradient(circle at 32% 28%, var(--navy-soft), var(--navy) 70%);
-  box-shadow: 0 0 0 2px var(--silver-light), 0 0 0 3px var(--silver-deep), inset 0 0 0 1px color-mix(in oklab, var(--silver-light) 80%, transparent), 0 6px 14px rgb(0 0 0 / 0.3);
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  color: var(--navy);
+  background:
+    radial-gradient(circle at 30% 24%, rgb(255 255 255 / 0.95), transparent 34%),
+    radial-gradient(circle at 50% 50%, var(--silver-light), var(--silver) 58%, var(--silver-deep) 100%);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in oklab, white 65%, transparent),
+    inset 0 0 0 5px color-mix(in oklab, var(--silver-deep) 55%, transparent),
+    inset 0 -8px 14px color-mix(in oklab, var(--silver-deep) 45%, transparent),
+    0 8px 18px rgb(0 0 0 / 0.35);
+  transition: opacity 0.55s ease 0.12s, transform 0.55s ease 0.12s;
+}
+/* Raminhos de gelo ao redor do monograma */
+.seal-branches {
+  position: absolute;
+  inset: 7%;
+  border-radius: 9999px;
+  border: 1px dashed color-mix(in oklab, var(--navy) 38%, transparent);
+  background:
+    radial-gradient(circle at 50% 0%, white 0 2px, transparent 3px),
+    radial-gradient(circle at 100% 50%, white 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 100%, white 0 2px, transparent 3px),
+    radial-gradient(circle at 0% 50%, white 0 2px, transparent 3px);
+  opacity: 0.85;
+}
+.seal-particles {
+  position: absolute;
+  inset: 50%;
+  z-index: 6;
+  pointer-events: none;
+}
+.seal-particles i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  background: linear-gradient(135deg, white, var(--silver-light));
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  opacity: 0;
+  transform: rotate(var(--a)) translateY(0) scale(0.4);
+}
+.envelope.is-open .seal-particles i {
+  animation: seal-burst 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) forwards;
+}
+@keyframes seal-burst {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(-6px) scale(0.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(1.15); }
 }
 .envelope.is-open .envelope-flap-wrap {
   transform: rotateX(180deg);
@@ -341,7 +384,7 @@ body {
 }
 .envelope.is-open .envelope-seal {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.7);
+  transform: translate(-50%, -50%) scale(1.18) rotate(6deg);
 }
 @keyframes envelope-float {
   0%, 100% { transform: translateY(0); }
@@ -397,6 +440,7 @@ body {
     transform: none;
   }
   .envelope-float,
+  .seal-particles i,
   .soft-pulse,
   .flake-day,
   .flake-spin,
