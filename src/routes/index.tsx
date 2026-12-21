@@ -29,17 +29,18 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Snowfall({ count = 70 }: { count?: number }) {
+/* Neve discreta: poucos pontos, detalhe sutil de fundo. */
+function Snowfall({ count = 26 }: { count?: number }) {
   const flakes = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => ({
         id: i,
         left: Math.random() * 100,
-        size: 3 + Math.random() * 7,
-        duration: 9 + Math.random() * 12,
-        delay: -Math.random() * 18,
-        drift: -24 + Math.random() * 48,
-        opacity: 0.45 + Math.random() * 0.55,
+        size: 2 + Math.random() * 3,
+        duration: 14 + Math.random() * 14,
+        delay: -Math.random() * 20,
+        drift: -14 + Math.random() * 28,
+        opacity: 0.25 + Math.random() * 0.4,
       })),
     [count],
   );
@@ -64,7 +65,7 @@ function Snowfall({ count = 70 }: { count?: number }) {
       ))}
       <style>{`
         .snowfall{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-        .snowflake{position:absolute;top:-4%;border-radius:9999px;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.55) 60%,transparent 72%);animation-name:snow-fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+        .snowflake{position:absolute;top:-4%;border-radius:9999px;background:#fff;animation-name:snow-fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
         @keyframes snow-fall{0%{transform:translate3d(0,-5vh,0)}100%{transform:translate3d(var(--drift,0),112vh,0)}}
         @media (prefers-reduced-motion: reduce){.snowflake{animation:none;display:none}}
       `}</style>
@@ -101,7 +102,7 @@ function useReveal(open: boolean) {
         entries.forEach((e) => {
           if (e.isIntersecting) e.target.classList.add("is-visible");
         }),
-      { threshold: 0.12 },
+      { threshold: 0.1 },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -110,50 +111,75 @@ function useReveal(open: boolean) {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function CalendarMarch2027() {
-  // Março/2027: dia 1 cai numa segunda-feira; semana começando no domingo => 1 casa vazia.
-  const blanks = [null];
-  const days = Array.from({ length: 31 }, (_, i) => i + 1);
+/* Cabeçalho editorial de seção: número, filete, rótulo e título. */
+function SectionHead({
+  num,
+  label,
+  title,
+  dark = false,
+}: {
+  num: string;
+  label: string;
+  title: string;
+  dark?: boolean;
+}) {
   return (
-    <div className="glass-card mx-auto max-w-sm rounded-3xl p-5">
-      <p className="font-caps text-center text-sm tracking-[0.35em] text-ink">MARÇO · 2027</p>
-      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] font-semibold tracking-widest text-ink-soft">
-        {["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => (
-          <span key={i} className="py-1">{d}</span>
-        ))}
-        {blanks.map((_, i) => (
-          <span key={`b${i}`} />
-        ))}
-        {days.map((d) =>
-          d === 6 ? (
-            <span key={d} className="relative grid place-items-center py-1">
-              <span aria-hidden className="absolute text-3xl leading-none text-ice-deep soft-pulse">♥</span>
-              <span className="relative z-10 font-bold text-white">{d}</span>
-            </span>
-          ) : (
-            <span key={d} className="py-1 text-ink">{d}</span>
-          ),
-        )}
+    <div>
+      <div className="flex items-center gap-4">
+        <span className={`font-caps text-sm tracking-[0.2em] ${dark ? "text-ice-soft" : "text-ice-deep"}`}>
+          {num}
+        </span>
+        <span aria-hidden className={`h-px flex-1 ${dark ? "bg-white/25" : "bg-ink/15"}`} />
+        <span className={`text-[10px] font-semibold uppercase tracking-[0.35em] ${dark ? "text-white/70" : "text-ink-soft"}`}>
+          {label}
+        </span>
       </div>
-      <p className="mt-3 text-center text-sm text-ink-soft">
-        Sábado, <strong className="text-ink">6 de março</strong>, às <strong className="text-ink">19h</strong>
-      </p>
+      <h2
+        className={`font-caps mt-6 text-[clamp(1.7rem,7vw,2.6rem)] font-semibold uppercase leading-[1.15] tracking-[0.08em] ${
+          dark ? "text-white" : "text-navy"
+        }`}
+      >
+        {title}
+      </h2>
     </div>
   );
 }
 
-function SectionTitle({ script, caps }: { script: string; caps?: string }) {
+function CalendarMarch2027() {
+  // Março/2027: dia 1 cai numa segunda-feira; semana começando no domingo => 1 casa vazia.
+  const days = Array.from({ length: 31 }, (_, i) => i + 1);
   return (
-    <div className="text-center">
-      {caps ? (
-        <p className="font-caps text-xs tracking-[0.4em] text-ink-soft">{caps}</p>
-      ) : null}
-      <h2 className="font-script mt-1 text-[clamp(1.9rem,8vw,3rem)] leading-tight text-ink">{script}</h2>
-      <div aria-hidden className="mx-auto mt-2 flex items-center justify-center gap-2 text-ice-deep">
-        <span className="h-px w-10 bg-ice-deep/50" />
-        <span>❄</span>
-        <span className="h-px w-10 bg-ice-deep/50" />
+    <div className="border border-ink/15 bg-white px-5 py-6 sm:px-8">
+      <div className="flex items-baseline justify-between">
+        <p className="font-caps text-base font-semibold uppercase tracking-[0.3em] text-navy">Março</p>
+        <p className="font-caps text-base tracking-[0.3em] text-ink-soft">2027</p>
       </div>
+      <div aria-hidden className="mt-4 h-px bg-ink/15" />
+      <div className="mt-4 grid grid-cols-7 text-center">
+        {["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => (
+          <span key={i} className="pb-2 text-[10px] font-semibold uppercase tracking-[0.25em] text-ink-soft">
+            {d}
+          </span>
+        ))}
+        <span />
+        {days.map((d) =>
+          d === 6 ? (
+            <span key={d} className="grid place-items-center py-1">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-navy font-caps text-sm font-bold text-white ring-1 ring-navy ring-offset-2 ring-offset-white">
+                {d}
+              </span>
+            </span>
+          ) : (
+            <span key={d} className="grid h-11 place-items-center text-sm text-ink">
+              {d}
+            </span>
+          ),
+        )}
+      </div>
+      <div aria-hidden className="mt-2 h-px bg-ink/15" />
+      <p className="mt-4 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-ink-soft">
+        Sábado · 6 de março · 19h
+      </p>
     </div>
   );
 }
@@ -173,12 +199,8 @@ function Index() {
     };
   }, [stage]);
 
-  // Música do convite: arquivo próprio em loop. Começa no toque de abrir
-  // o envelope (gesto que libera o áudio no celular) e repete sem parar.
   const playMusic = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.play().catch(() => {
+    audioRef.current?.play().catch(() => {
       // Se o navegador bloquear, o botão flutuante "Tocar música" resolve.
     });
   };
@@ -197,257 +219,330 @@ function Index() {
     window.setTimeout(() => {
       setStage("open");
       mainRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 1900);
+    }, 1700);
   };
 
-  const gifts = [
-    { icon: "✿", label: "Perfumes" },
-    { icon: "✦", label: "Maquiagem" },
-    { icon: "❀", label: "Bolsas" },
-    { icon: "♡", label: "Acessórios" },
-    { icon: "❦", label: "Livros" },
-    { icon: "✧", label: "Pix (a definir)" },
-  ];
+  const gifts = ["Perfumes", "Maquiagem", "Bolsas", "Acessórios", "Livros", "Pix (a definir)"];
+
+  const btnDark =
+    "inline-block bg-navy px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white transition hover:bg-navy-soft active:scale-[0.98]";
+  const btnLight =
+    "inline-block border border-white/60 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white transition hover:bg-white hover:text-navy active:scale-[0.98]";
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-ice-pale font-sans text-ink">
-      {/* ---------- Envelope com neve ---------- */}
+    <div className="relative min-h-screen overflow-x-clip bg-ivory font-sans text-ink">
+      {/* ---------- Envelope ---------- */}
       {stage !== "open" && (
         <div
-          className={`envelope-screen fixed inset-0 z-50 flex flex-col items-center justify-center bg-night px-6 text-center ${
+          className={`envelope-screen fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy px-6 text-center ${
             stage === "opening" ? "is-leaving" : ""
           }`}
-          style={stage === "opening" ? { transitionDelay: "1.15s" } : undefined}
+          style={stage === "opening" ? { transitionDelay: "1s" } : undefined}
         >
-          <Snowfall count={90} />
-          <p className="font-caps relative z-10 text-xs tracking-[0.45em] text-white/90">
-            VOCÊ RECEBEU UM CONVITE
-          </p>
-          <h1 className="font-script relative z-10 mt-3 text-[clamp(2rem,9vw,3.5rem)] leading-tight text-white text-glow">
-            Manuela Andrade
-          </h1>
-          <p className="font-caps relative z-10 mt-1 text-sm tracking-[0.35em] text-white/90">
-            15 ANOS
-          </p>
+          <Snowfall count={30} />
+          <div aria-hidden className="pointer-events-none absolute inset-4 border border-white/20 sm:inset-6" />
+          <div className="relative z-10 flex flex-col items-center">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
+              Você recebeu um convite
+            </p>
+            <div aria-hidden className="mt-6 h-px w-16 bg-ice-soft/60" />
+            <h1 className="font-script mt-6 text-[clamp(2.1rem,9vw,3.6rem)] leading-[1.15] text-white">
+              Manuela Andrade
+            </h1>
+            <p className="font-caps mt-3 text-sm uppercase tracking-[0.5em] text-white/85">
+              15 anos
+            </p>
 
-          <button
-            type="button"
-            onClick={openInvite}
-            aria-label="Abrir o convite"
-            className="envelope-float relative z-10 mt-10 cursor-pointer border-0 bg-transparent p-0"
-          >
-            <span className={`envelope block ${stage === "opening" ? "is-open" : ""}`}>
-              <span className="envelope-back" />
-              <span className="envelope-letter flex flex-col items-center justify-center gap-1 px-4">
-                <span className="font-script text-3xl text-ink">Manuela</span>
-                <span className="font-caps text-[10px] tracking-[0.35em] text-ink-soft">
-                  06 · 03 · 2027
+            <button
+              type="button"
+              onClick={openInvite}
+              aria-label="Abrir o convite"
+              className="relative z-10 mt-12 cursor-pointer border-0 bg-transparent p-0"
+            >
+              <span className={`envelope block ${stage === "opening" ? "is-open" : ""}`}>
+                <span className="envelope-back" />
+                <span className="envelope-letter flex flex-col items-center justify-center gap-2 px-4">
+                  <span className="font-script text-2xl text-navy">Manuela</span>
+                  <span aria-hidden className="h-px w-10 bg-ink/25" />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.4em] text-ink-soft">
+                    06 · 03 · 2027
+                  </span>
                 </span>
+                <span className="envelope-front-wrap">
+                  <span className="envelope-front" />
+                </span>
+                <span className="envelope-flap-wrap">
+                  <span className="envelope-flap" />
+                </span>
+                <span className="envelope-seal font-script">M</span>
               </span>
-              <span className="envelope-front-wrap">
-                <span className="envelope-front" />
-              </span>
-              <span className="envelope-flap-wrap">
-                <span className="envelope-flap" />
-              </span>
-              <span className="envelope-seal font-script text-2xl">M</span>
-            </span>
-          </button>
+            </button>
 
-          <button
-            type="button"
-            onClick={openInvite}
-            className="relative z-10 mt-10 rounded-full bg-white px-8 py-3.5 text-sm font-bold tracking-wide text-ink shadow-frost transition hover:scale-[1.03] active:scale-95"
-          >
-            ❄ Toque aqui para abrir o convite
-          </button>
-          <p className="relative z-10 mt-4 max-w-xs text-xs leading-relaxed text-white/85">
-            Ao abrir, a música do convite começa a tocar. Aumente o volume se quiser ouvir.
-          </p>
+            <button type="button" onClick={openInvite} className={`${btnLight} relative z-10 mt-12`}>
+              Abrir o convite
+            </button>
+            <p className="relative z-10 mt-5 max-w-xs text-[11px] font-light leading-relaxed tracking-wide text-white/70">
+              Ao abrir, a música do convite começa a tocar.
+            </p>
+          </div>
         </div>
       )}
 
-      {/* ---------- Convite ---------- */}
+      {/* ---------- Convite: One-Page editorial ---------- */}
       <main ref={mainRef} className="relative">
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-sky px-6 pb-16 pt-16 text-center">
-          <Snowfall count={60} />
-          <div className="relative z-10">
-            <div className="mx-auto grid h-24 w-24 place-items-center rounded-full border border-white/70 bg-white/25 backdrop-blur">
-              <span className="font-script text-3xl text-white text-glow">M</span>
+        {/* Hero tipográfico */}
+        <section className="relative overflow-hidden bg-navy px-6 pb-20 pt-14 text-white sm:px-10">
+          <Snowfall count={26} />
+          <div className="relative z-10 mx-auto max-w-2xl">
+            <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.35em] text-white/70">
+              <span>Convite</span>
+              <span>06 · 03 · 2027</span>
             </div>
-            <p className="font-caps mt-6 text-xs tracking-[0.45em] text-white/95">
-              COM MUITA ALEGRIA, CONVIDAMOS VOCÊ
+            <div aria-hidden className="mt-5 h-px bg-white/25" />
+
+            <p className="mt-14 text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
+              Com muita alegria, convidamos você
             </p>
-            <h2 className="font-script mt-3 text-[clamp(2.2rem,10vw,4.5rem)] leading-[1.15] text-white text-glow">
-              Manuela Andrade
+            <h2 className="font-script mt-5 text-[clamp(2.6rem,12vw,5rem)] leading-[1.12]">
+              Manuela
+              <br />
+              Andrade
             </h2>
-            <p className="font-caps mt-3 text-base tracking-[0.4em] text-white">
-              MEUS 15 ANOS
-            </p>
-            <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-white/95">
-              “Como a neve que cai suave e transforma tudo em magia, chegou o momento
-              de celebrar um novo capítulo. Venha viver essa noite comigo!”
+            <div className="mt-8 flex items-center gap-4">
+              <span aria-hidden className="h-px w-12 bg-ice-soft/70" />
+              <p className="font-caps text-base uppercase tracking-[0.5em]">Meus 15 anos</p>
+            </div>
+
+            <p className="mt-10 max-w-md text-sm font-light leading-[1.9] text-white/85">
+              Como a neve que cai suave e transforma tudo em magia, chegou o momento
+              de celebrar um novo capítulo. Venha viver essa noite comigo.
             </p>
 
-            {/* Música: crédito discreto; o controle é o botão flutuante */}
-            <p className="mt-8 text-xs font-semibold tracking-wide text-white/90">
-              ♪ Love Story – Piano Cover · Andy Morris
-            </p>
-          </div>
-        </section>
-
-        {/* Save the date */}
-        <section className="reveal relative px-6 py-14">
-          <SectionTitle caps="RESERVE ESTA DATA" script="Save the Date" />
-          <div className="mt-8">
-            <CalendarMarch2027 />
-          </div>
-
-          <div className="mx-auto mt-10 max-w-md text-center">
-            <p className="font-caps text-xs tracking-[0.4em] text-ink-soft">CONTAGEM REGRESSIVA</p>
-            {countdown.done ? (
-              <p className="font-script mt-3 text-3xl leading-snug text-ink">É hoje! Venha celebrar conosco ❄</p>
-            ) : (
-              <div className="mt-4 grid grid-cols-4 gap-2">
-                {[
-                  { v: countdown.days, l: "dias" },
-                  { v: countdown.hours, l: "horas" },
-                  { v: countdown.minutes, l: "min" },
-                  { v: countdown.seconds, l: "seg" },
-                ].map((u) => (
-                  <div key={u.l} className="glass-card rounded-2xl px-1 py-3">
-                    <p className="font-caps text-2xl font-bold text-ink">{pad(u.v)}</p>
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-ink-soft">{u.l}</p>
-                  </div>
-                ))}
+            <div aria-hidden className="mt-12 h-px bg-white/25" />
+            <div className="mt-6 grid grid-cols-3 gap-4 text-left">
+              <div>
+                <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/60">Data</p>
+                <p className="font-caps mt-2 text-sm tracking-[0.15em]">06.03.2027</p>
               </div>
-            )}
+              <div>
+                <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/60">Horário</p>
+                <p className="font-caps mt-2 text-sm tracking-[0.15em]">19h</p>
+              </div>
+              <div>
+                <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/60">Local</p>
+                <p className="font-caps mt-2 text-sm tracking-[0.15em]">Colonial Garden</p>
+              </div>
+            </div>
+            <p className="mt-10 text-[10px] font-medium uppercase tracking-[0.3em] text-white/60">
+              Música · Love Story – Piano Cover · Andy Morris
+            </p>
           </div>
         </section>
 
-        {/* Local */}
-        <section className="reveal relative overflow-hidden bg-frost-gradient px-6 py-14">
-          <Snowfall count={35} />
-          <div className="relative z-10">
-            <SectionTitle caps="ONDE SERÁ" script="O Local" />
-            <div className="glass-card mx-auto mt-8 max-w-md rounded-3xl p-6 text-center">
-              <p className="text-3xl" aria-hidden>⌂</p>
-              <p className="font-caps mt-2 text-lg font-semibold tracking-wide text-ink">
-                Colonial Garden D' Festas e Eventos
-              </p>
-              <p className="mt-1 text-sm text-ink-soft">
-                Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ
-                <br />
-                (ao lado do Clube Mauá)
-              </p>
-              <p className="mt-3 text-sm text-ink-soft">
-                Sábado, 6 de março de 2027, às 19h
-              </p>
-              <a
-                href={MAPS_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 inline-block rounded-full bg-ice-deep px-7 py-3 text-sm font-bold text-white shadow-frost transition hover:scale-[1.03] active:scale-95"
-              >
-                📍 Toque aqui para ver a localização
-              </a>
+        {/* 01 — Save the Date */}
+        <section className="reveal px-6 py-20 sm:px-10">
+          <div className="mx-auto max-w-2xl">
+            <SectionHead num="01" label="Reserve esta data" title="Save the Date" />
+            <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:items-start">
+              <CalendarMarch2027 />
+              <div>
+                <p className="text-sm font-light leading-[1.9] text-ink-soft">
+                  No sábado, <strong className="font-semibold text-navy">6 de março de 2027</strong>,
+                  às <strong className="font-semibold text-navy">19h</strong>, celebramos os
+                  15 anos de Manuela Andrade. Guarde a data.
+                </p>
+                <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
+                  Contagem regressiva
+                </p>
+                {countdown.done ? (
+                  <p className="font-caps mt-4 text-2xl uppercase tracking-[0.1em] text-navy">
+                    É hoje. Venha celebrar conosco.
+                  </p>
+                ) : (
+                  <div className="mt-4 grid grid-cols-4 border-y border-ink/15">
+                    {[
+                      { v: countdown.days, l: "dias" },
+                      { v: countdown.hours, l: "horas" },
+                      { v: countdown.minutes, l: "min" },
+                      { v: countdown.seconds, l: "seg" },
+                    ].map((u, i) => (
+                      <div
+                        key={u.l}
+                        className={`py-4 text-center ${i > 0 ? "border-l border-ink/15" : ""}`}
+                      >
+                        <p className="font-caps text-[clamp(1.3rem,6vw,2rem)] font-semibold text-navy">
+                          {pad(u.v)}
+                        </p>
+                        <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.3em] text-ink-soft">
+                          {u.l}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Confirmação */}
-        <section className="reveal px-6 py-14 text-center">
-          <SectionTitle caps="SUA PRESENÇA É ESSENCIAL" script="Confirme sua Presença" />
-          <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-ink-soft">
-            Para organizarmos tudo com carinho, confirme sua presença pelo formulário.
-            É rapidinho!
-          </p>
-          <a
-            href={GOOGLE_FORM_URL}
-            {...(GOOGLE_FORM_URL !== "#"
-              ? { target: "_blank", rel: "noreferrer" }
-              : { onClick: (e: React.MouseEvent) => e.preventDefault() })}
-            className="mt-6 inline-block rounded-full bg-ice-deep px-8 py-4 text-base font-bold text-white shadow-frost transition hover:scale-[1.03] active:scale-95"
-          >
-            ✎ Toque aqui para confirmar presença
-          </a>
-          {GOOGLE_FORM_URL === "#" && (
-            <p className="mt-3 text-xs text-ink-soft">
-              (Link do formulário em breve — prévia para aprovação)
-            </p>
-          )}
+        {/* 02 — Local */}
+        <section className="reveal bg-ice-pale px-6 py-20 sm:px-10">
+          <div className="mx-auto max-w-2xl">
+            <SectionHead num="02" label="Onde será" title="O Local" />
+            <div className="mt-10 grid gap-10 sm:grid-cols-2">
+              <div>
+                <p className="font-caps text-xl font-semibold uppercase leading-snug tracking-[0.08em] text-navy">
+                  Colonial Garden
+                  <br />
+                  D' Festas e Eventos
+                </p>
+                <p className="mt-5 text-sm font-light leading-[1.9] text-ink-soft">
+                  Av. Presidente Kennedy, 655
+                  <br />
+                  Centro, São Gonçalo/RJ
+                  <br />
+                  Ao lado do Clube Mauá
+                </p>
+              </div>
+              <div className="sm:border-l sm:border-ink/15 sm:pl-10">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
+                  Quando
+                </p>
+                <p className="mt-3 text-sm font-light leading-[1.9] text-ink-soft">
+                  Sábado, 6 de março de 2027
+                  <br />
+                  Recepção a partir das 19h
+                </p>
+                <a href={MAPS_URL} target="_blank" rel="noreferrer" className={`${btnDark} mt-7`}>
+                  Ver localização
+                </a>
+              </div>
+            </div>
+          </div>
         </section>
 
-        {/* Presentes */}
-        <section className="reveal relative overflow-hidden bg-frost-gradient px-6 py-14">
-          <Snowfall count={30} />
-          <div className="relative z-10">
-            <SectionTitle caps="SE QUISER PRESENTEAR" script="Dica de Presente" />
-            <p className="mx-auto mt-5 max-w-md text-center text-sm leading-relaxed text-ink-soft">
-              Sua presença já é o maior presente! Mas, se quiser presentear,
-              aqui vão algumas sugestões que a Manuela vai amar:
+        {/* 03 — Confirmação */}
+        <section className="reveal px-6 py-20 sm:px-10">
+          <div className="mx-auto max-w-2xl">
+            <SectionHead num="03" label="Sua presença é essencial" title="Confirme sua Presença" />
+            <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+              <p className="max-w-sm text-sm font-light leading-[1.9] text-ink-soft">
+                Para organizarmos tudo com carinho, confirme sua presença pelo
+                formulário. É rápido e nos ajuda muito.
+              </p>
+              <div className="shrink-0">
+                <a
+                  href={GOOGLE_FORM_URL}
+                  {...(GOOGLE_FORM_URL !== "#"
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : { onClick: (e: React.MouseEvent) => e.preventDefault() })}
+                  className={btnDark}
+                >
+                  Confirmar presença
+                </a>
+                {GOOGLE_FORM_URL === "#" && (
+                  <p className="mt-3 text-[11px] font-light text-ink-soft">
+                    Link do formulário em breve — prévia para aprovação.
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 04 — Presentes */}
+        <section className="reveal bg-ice-pale px-6 py-20 sm:px-10">
+          <div className="mx-auto max-w-2xl">
+            <SectionHead num="04" label="Se quiser presentear" title="Dica de Presente" />
+            <p className="mt-8 max-w-md text-sm font-light leading-[1.9] text-ink-soft">
+              Sua presença já é o maior presente. Mas, se quiser presentear,
+              estas são sugestões que a Manuela vai amar:
             </p>
-            <div className="mx-auto mt-7 grid max-w-md grid-cols-2 gap-3">
-              {gifts.map((g) => (
-                <div key={g.label} className="glass-card rounded-2xl px-4 py-4 text-center">
-                  <p className="text-xl text-ice-deep" aria-hidden>{g.icon}</p>
-                  <p className="mt-1 text-sm font-semibold text-ink">{g.label}</p>
-                </div>
+            <ol className="mt-8 border-t border-ink/15">
+              {gifts.map((g, i) => (
+                <li
+                  key={g}
+                  className="flex items-baseline gap-5 border-b border-ink/15 py-4"
+                >
+                  <span className="font-caps text-xs tracking-[0.2em] text-ice-deep">
+                    {pad(i + 1)}
+                  </span>
+                  <span className="font-caps text-base uppercase tracking-[0.12em] text-navy">
+                    {g}
+                  </span>
+                </li>
               ))}
-            </div>
-            <div className="glass-card mx-auto mt-6 max-w-md rounded-3xl border-dashed p-5 text-center">
-              <p className="text-sm leading-relaxed text-ink">
-                ⚠ <strong>Um pedido com carinho:</strong> a Manuela é{" "}
-                <strong>alérgica a creme corporal</strong>, então, por favor, evite esse
-                item para cuidarmos bem dela. Obrigada pela compreensão!
+            </ol>
+            <div className="mt-10 border-l-2 border-navy bg-white px-6 py-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
+                Um pedido com carinho
+              </p>
+              <p className="mt-3 text-sm font-light leading-[1.9] text-ink">
+                A Manuela é <strong className="font-semibold text-navy">alérgica a creme corporal</strong>.
+                Por favor, evite esse item para cuidarmos bem dela. Obrigada pela compreensão.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Dress code */}
-        <section className="reveal px-6 py-14 text-center">
-          <SectionTitle caps="COMO SE VESTIR" script="Dress Code" />
-          <div className="glass-card mx-auto mt-8 max-w-md rounded-3xl p-6">
-            <p className="font-caps text-lg font-semibold tracking-[0.25em] text-ink">
-              ESPORTE FINO
-            </p>
-            <p className="mt-5 text-sm leading-relaxed text-ink">
-              <strong>Pedido especial:</strong> por favor,{" "}
-              <strong className="underline decoration-ice-deep decoration-2 underline-offset-4">
-                não use nenhum tom de azul
-              </strong>
-              . O azul é a cor da debutante nesta noite tão especial. 💙
-            </p>
+        {/* 05 — Dress code */}
+        <section className="reveal px-6 py-20 sm:px-10">
+          <div className="mx-auto max-w-2xl">
+            <SectionHead num="05" label="Como se vestir" title="Dress Code" />
+            <div className="mt-10 grid gap-10 sm:grid-cols-2">
+              <div>
+                <p className="font-caps text-[clamp(1.6rem,7vw,2.4rem)] font-semibold uppercase leading-tight tracking-[0.1em] text-navy">
+                  Esporte
+                  <br />
+                  Fino
+                </p>
+              </div>
+              <div className="sm:border-l sm:border-ink/15 sm:pl-10">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
+                  Pedido especial
+                </p>
+                <p className="mt-4 text-sm font-light leading-[1.9] text-ink">
+                  Por favor,{" "}
+                  <strong className="font-semibold text-navy underline decoration-ice-deep decoration-1 underline-offset-4">
+                    não use nenhum tom de azul
+                  </strong>
+                  . O azul é a cor da debutante nesta noite tão especial.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Encerramento */}
-        <section className="relative overflow-hidden bg-night px-6 py-16 text-center">
-          <Snowfall count={70} />
-          <div className="relative z-10">
-            <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border border-white/70 bg-white/20 backdrop-blur">
-              <span className="font-script text-4xl text-white text-glow">M</span>
-            </div>
-            <p className="font-script mt-6 text-[clamp(2.2rem,10vw,3.8rem)] leading-tight text-white text-glow">
-              Espero por você!
+        <section className="relative overflow-hidden bg-navy px-6 py-24 text-white sm:px-10">
+          <Snowfall count={26} />
+          <div className="relative z-10 mx-auto max-w-2xl text-center">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
+              Manuela Andrade · 15 anos
             </p>
-            <p className="font-caps mt-3 text-xs tracking-[0.4em] text-white/90">
-              MANUELA ANDRADE · 06.03.2027 · 19H
+            <p className="font-script mt-8 text-[clamp(2.4rem,11vw,4.2rem)] leading-[1.15]">
+              Espero por você
             </p>
-            <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-white/90">
-              Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ (ao lado do Clube Mauá). Venha fazer parte dessa noite de neve, música e magia.
+            <div aria-hidden className="mx-auto mt-10 h-px w-16 bg-ice-soft/60" />
+            <p className="font-caps mt-8 text-sm uppercase tracking-[0.4em]">
+              06 · 03 · 2027 — 19h
+            </p>
+            <p className="mx-auto mt-6 max-w-sm text-sm font-light leading-[1.9] text-white/80">
+              Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655,
+              Centro, São Gonçalo/RJ (ao lado do Clube Mauá).
             </p>
           </div>
         </section>
 
-        <footer className="bg-ice-pale px-6 py-6 text-center text-xs text-ink-soft">
-          Convite digital · Prévia para aprovação da debutante
+        <footer className="bg-ivory px-6 py-8">
+          <div className="mx-auto flex max-w-2xl items-center justify-between text-[9px] font-semibold uppercase tracking-[0.3em] text-ink-soft">
+            <span>Convite digital</span>
+            <span>Prévia para aprovação da debutante</span>
+          </div>
         </footer>
       </main>
 
-      {/* Música do convite em loop (arquivo próprio, sem depender de player externo) */}
+      {/* Música do convite em loop (arquivo próprio) */}
       <audio
         ref={audioRef}
         src={MUSIC_SRC}
@@ -457,16 +552,16 @@ function Index() {
         onPause={() => setIsPlaying(false)}
       />
 
-      {/* Botão flutuante de pausar/tocar a música */}
+      {/* Botão flutuante de pausar/tocar */}
       {stage !== "closed" && (
         <button
           type="button"
           onClick={toggleMusic}
           aria-label={isPlaying ? "Pausar música" : "Tocar música"}
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-white/70 bg-ice-deep/90 px-5 py-3 text-sm font-bold text-white shadow-frost backdrop-blur transition hover:scale-[1.03] active:scale-95"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 border border-white/40 bg-navy/95 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-white shadow-frost backdrop-blur transition hover:bg-navy-soft active:scale-[0.98]"
           style={{ marginBottom: "env(safe-area-inset-bottom)" }}
         >
-          <span aria-hidden className="text-base leading-none">{isPlaying ? "❚❚" : "▶"}</span>
+          <span aria-hidden className="text-[11px] leading-none">{isPlaying ? "❚❚" : "▶"}</span>
           {isPlaying ? "Pausar música" : "Tocar música"}
         </button>
       )}
