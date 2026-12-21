@@ -6,8 +6,31 @@ const GOOGLE_FORM_URL = "#";
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ");
-const SPOTIFY_EMBED =
-  "https://open.spotify.com/embed/track/3HsMExbpUY2o0Mf275NwOT?utm_source=generator&theme=0";
+const SPOTIFY_TRACK_URI = "spotify:track:3HsMExbpUY2o0Mf275NwOT";
+const SPOTIFY_IFRAME_API = "https://open.spotify.com/embed/iframe-api/v1";
+
+// Tipos mínimos da Spotify iFrame API (EmbedController).
+type SpotifyEmbedController = {
+  play: () => void;
+  pause: () => void;
+  togglePlay: () => void;
+  addListener: (
+    event: "ready" | "playback_update",
+    cb: (e: { data?: { isPaused?: boolean } }) => void,
+  ) => void;
+};
+type SpotifyIFrameAPI = {
+  createController: (
+    element: HTMLElement,
+    options: { uri: string; width?: string | number; height?: string | number },
+    callback: (controller: SpotifyEmbedController) => void,
+  ) => void;
+};
+declare global {
+  interface Window {
+    onSpotifyIframeApiReady?: (api: SpotifyIFrameAPI) => void;
+  }
+}
 const PARTY_DATE = new Date("2027-03-06T19:00:00-03:00");
 
 export const Route = createFileRoute("/")({
@@ -149,7 +172,7 @@ function SectionTitle({ script, caps }: { script: string; caps?: string }) {
       {caps ? (
         <p className="font-caps text-xs tracking-[0.4em] text-ink-soft">{caps}</p>
       ) : null}
-      <h2 className="font-script mt-1 text-5xl leading-tight text-ink">{script}</h2>
+      <h2 className="font-script mt-1 text-[clamp(1.9rem,8vw,3rem)] leading-tight text-ink">{script}</h2>
       <div aria-hidden className="mx-auto mt-2 flex items-center justify-center gap-2 text-ice-deep">
         <span className="h-px w-10 bg-ice-deep/50" />
         <span>❄</span>
@@ -161,8 +184,12 @@ function SectionTitle({ script, caps }: { script: string; caps?: string }) {
 
 function Index() {
   const [stage, setStage] = useState<"closed" | "opening" | "open">("closed");
+  const [isPlaying, setIsPlaying] = useState(false);
   const countdown = useCountdown(PARTY_DATE);
   const mainRef = useRef<HTMLElement>(null);
+  const spotifyMountRef = useRef<HTMLDivElement>(null);
+  const controllerRef = useRef<SpotifyEmbedController | null>(null);
+  const pendingPlayRef = useRef(false);
   useReveal(stage === "open");
 
   useEffect(() => {
@@ -172,8 +199,58 @@ function Index() {
     };
   }, [stage]);
 
+  // Spotify iFrame API: cria o controller já na tela do envelope, para a
+  // música poder começar no toque de abrir (gesto que libera o áudio).
+  useEffect(() => {
+    let cancelled = false;
+    const setup = (api: SpotifyIFrameAPI) => {
+      if (cancelled || !spotifyMountRef.current || controllerRef.current) return;
+      api.createController(
+        spotifyMountRef.current,
+        { uri: SPOTIFY_TRACK_URI, width: "100%", height: 80 },
+        (controller) => {
+          controllerRef.current = controller;
+          controller.addListener("playback_update", (e) => {
+            if (typeof e.data?.isPaused === "boolean") setIsPlaying(!e.data.isPaused);
+          });
+          controller.addListener("ready", () => {
+            if (pendingPlayRef.current) {
+              pendingPlayRef.current = false;
+              controller.play();
+            }
+          });
+          if (pendingPlayRef.current) {
+            pendingPlayRef.current = false;
+            controller.play();
+          }
+        },
+      );
+    };
+    window.onSpotifyIframeApiReady = setup;
+    if (!document.querySelector(`script[src="${SPOTIFY_IFRAME_API}"]`)) {
+      const script = document.createElement("script");
+      script.src = SPOTIFY_IFRAME_API;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const playMusic = () => {
+    if (controllerRef.current) controllerRef.current.play();
+    else pendingPlayRef.current = true;
+  };
+
+  const toggleMusic = () => {
+    if (controllerRef.current) controllerRef.current.togglePlay();
+    else playMusic();
+  };
+
   const openInvite = () => {
     if (stage !== "closed") return;
+    playMusic();
     setStage("opening");
     window.setTimeout(() => {
       setStage("open");
@@ -204,7 +281,7 @@ function Index() {
           <p className="font-caps relative z-10 text-xs tracking-[0.45em] text-white/90">
             VOCÊ RECEBEU UM CONVITE
           </p>
-          <h1 className="font-script relative z-10 mt-3 text-6xl leading-tight text-white text-glow">
+          <h1 className="font-script relative z-10 mt-3 text-[clamp(2rem,9vw,3.5rem)] leading-tight text-white text-glow">
             Manuela Andrade
           </h1>
           <p className="font-caps relative z-10 mt-1 text-sm tracking-[0.35em] text-white/90">
@@ -220,7 +297,7 @@ function Index() {
             <span className={`envelope block ${stage === "opening" ? "is-open" : ""}`}>
               <span className="envelope-back" />
               <span className="envelope-letter flex flex-col items-center justify-center gap-1 px-4">
-                <span className="font-script text-4xl text-ink">Manuela</span>
+                <span className="font-script text-3xl text-ink">Manuela</span>
                 <span className="font-caps text-[10px] tracking-[0.35em] text-ink-soft">
                   06 · 03 · 2027
                 </span>
@@ -231,7 +308,7 @@ function Index() {
               <span className="envelope-flap-wrap">
                 <span className="envelope-flap" />
               </span>
-              <span className="envelope-seal font-script text-3xl">M</span>
+              <span className="envelope-seal font-script text-2xl">M</span>
             </span>
           </button>
 
@@ -255,12 +332,12 @@ function Index() {
           <Snowfall count={60} />
           <div className="relative z-10">
             <div className="mx-auto grid h-24 w-24 place-items-center rounded-full border border-white/70 bg-white/25 backdrop-blur">
-              <span className="font-script text-5xl text-white text-glow">M</span>
+              <span className="font-script text-3xl text-white text-glow">M</span>
             </div>
             <p className="font-caps mt-6 text-xs tracking-[0.45em] text-white/95">
               COM MUITA ALEGRIA, CONVIDAMOS VOCÊ
             </p>
-            <h2 className="font-script mt-3 text-7xl leading-[1.05] text-white text-glow">
+            <h2 className="font-script mt-3 text-[clamp(2.2rem,10vw,4.5rem)] leading-[1.15] text-white text-glow">
               Manuela Andrade
             </h2>
             <p className="font-caps mt-3 text-base tracking-[0.4em] text-white">
@@ -271,30 +348,10 @@ function Index() {
               de celebrar um novo capítulo. Venha viver essa noite comigo!”
             </p>
 
-            {/* Música */}
-            <div className="glass-card mx-auto mt-8 max-w-md rounded-3xl p-4 text-left">
-              <p className="text-center text-xs font-semibold tracking-wide text-ink-soft">
-                ♪ Nossa música — toque no play para ouvir
-              </p>
-              <p className="mt-1 text-center text-sm font-bold text-ink">
-                Love Story – Piano Cover · Andy Morris
-              </p>
-              {stage === "open" ? (
-                <iframe
-                  title="Love Story – Piano Cover, Andy Morris (Spotify)"
-                  src={`${SPOTIFY_EMBED}&autoplay=1`}
-                  width="100%"
-                  height="152"
-                  className="mt-3 rounded-2xl border-0"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="mt-3 grid h-[152px] place-items-center rounded-2xl bg-ice-soft/60 text-sm text-ink-soft">
-                  Abra o envelope para ouvir ♪
-                </div>
-              )}
-            </div>
+            {/* Música: crédito discreto; o player fica oculto e o controle é o botão flutuante */}
+            <p className="mt-8 text-xs font-semibold tracking-wide text-white/90">
+              ♪ Love Story – Piano Cover · Andy Morris
+            </p>
           </div>
         </section>
 
@@ -308,7 +365,7 @@ function Index() {
           <div className="mx-auto mt-10 max-w-md text-center">
             <p className="font-caps text-xs tracking-[0.4em] text-ink-soft">CONTAGEM REGRESSIVA</p>
             {countdown.done ? (
-              <p className="font-script mt-3 text-4xl text-ink">É hoje! Venha celebrar conosco ❄</p>
+              <p className="font-script mt-3 text-3xl leading-snug text-ink">É hoje! Venha celebrar conosco ❄</p>
             ) : (
               <div className="mt-4 grid grid-cols-4 gap-2">
                 {[
@@ -431,7 +488,7 @@ function Index() {
             <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border border-white/70 bg-white/20 backdrop-blur">
               <span className="font-script text-4xl text-white text-glow">M</span>
             </div>
-            <p className="font-script mt-6 text-6xl leading-tight text-white text-glow">
+            <p className="font-script mt-6 text-[clamp(2.2rem,10vw,3.8rem)] leading-tight text-white text-glow">
               Espero por você!
             </p>
             <p className="font-caps mt-3 text-xs tracking-[0.4em] text-white/90">
@@ -447,6 +504,28 @@ function Index() {
           Convite digital · Prévia para aprovação da debutante
         </footer>
       </main>
+
+      {/* Player do Spotify (oculto visualmente; controlado pela iFrame API) */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed bottom-0 right-0 -z-10 h-20 w-80 max-w-full opacity-0"
+      >
+        <div ref={spotifyMountRef} />
+      </div>
+
+      {/* Botão flutuante de pausar/tocar a música */}
+      {stage !== "closed" && (
+        <button
+          type="button"
+          onClick={toggleMusic}
+          aria-label={isPlaying ? "Pausar música" : "Tocar música"}
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-white/70 bg-ice-deep/90 px-5 py-3 text-sm font-bold text-white shadow-frost backdrop-blur transition hover:scale-[1.03] active:scale-95"
+          style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+        >
+          <span aria-hidden className="text-base leading-none">{isPlaying ? "❚❚" : "▶"}</span>
+          {isPlaying ? "Pausar música" : "Tocar música"}
+        </button>
+      )}
     </div>
   );
 }

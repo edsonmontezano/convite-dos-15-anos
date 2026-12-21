@@ -32,7 +32,7 @@
  */
 
 @theme inline {
-  --font-script: "Great Vibes", cursive;
+  --font-script: "Cinzel Decorative", "Cinzel", Georgia, serif;
   --font-serif: "Montserrat", system-ui, sans-serif;
   --font-sans: "Montserrat", system-ui, sans-serif;
   --font-caps: "Cinzel", Georgia, serif;
