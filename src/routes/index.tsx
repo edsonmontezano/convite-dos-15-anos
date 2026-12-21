@@ -6,31 +6,7 @@ const GOOGLE_FORM_URL = "#";
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ");
-const SPOTIFY_TRACK_URI = "spotify:track:3HsMExbpUY2o0Mf275NwOT";
-const SPOTIFY_IFRAME_API = "https://open.spotify.com/embed/iframe-api/v1";
-
-// Tipos mínimos da Spotify iFrame API (EmbedController).
-type SpotifyEmbedController = {
-  play: () => void;
-  pause: () => void;
-  togglePlay: () => void;
-  addListener: (
-    event: "ready" | "playback_update",
-    cb: (e: { data?: { isPaused?: boolean } }) => void,
-  ) => void;
-};
-type SpotifyIFrameAPI = {
-  createController: (
-    element: HTMLElement,
-    options: { uri: string; width?: string | number; height?: string | number },
-    callback: (controller: SpotifyEmbedController) => void,
-  ) => void;
-};
-declare global {
-  interface Window {
-    onSpotifyIframeApiReady?: (api: SpotifyIFrameAPI) => void;
-  }
-}
+const MUSIC_SRC = "/love-story-piano-cover.mp3";
 const PARTY_DATE = new Date("2027-03-06T19:00:00-03:00");
 
 export const Route = createFileRoute("/")({
@@ -187,9 +163,7 @@ function Index() {
   const [isPlaying, setIsPlaying] = useState(false);
   const countdown = useCountdown(PARTY_DATE);
   const mainRef = useRef<HTMLElement>(null);
-  const spotifyMountRef = useRef<HTMLDivElement>(null);
-  const controllerRef = useRef<SpotifyEmbedController | null>(null);
-  const pendingPlayRef = useRef(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
   useReveal(stage === "open");
 
   useEffect(() => {
@@ -199,53 +173,21 @@ function Index() {
     };
   }, [stage]);
 
-  // Spotify iFrame API: cria o controller já na tela do envelope, para a
-  // música poder começar no toque de abrir (gesto que libera o áudio).
-  useEffect(() => {
-    let cancelled = false;
-    const setup = (api: SpotifyIFrameAPI) => {
-      if (cancelled || !spotifyMountRef.current || controllerRef.current) return;
-      api.createController(
-        spotifyMountRef.current,
-        { uri: SPOTIFY_TRACK_URI, width: "100%", height: 80 },
-        (controller) => {
-          controllerRef.current = controller;
-          controller.addListener("playback_update", (e) => {
-            if (typeof e.data?.isPaused === "boolean") setIsPlaying(!e.data.isPaused);
-          });
-          controller.addListener("ready", () => {
-            if (pendingPlayRef.current) {
-              pendingPlayRef.current = false;
-              controller.play();
-            }
-          });
-          if (pendingPlayRef.current) {
-            pendingPlayRef.current = false;
-            controller.play();
-          }
-        },
-      );
-    };
-    window.onSpotifyIframeApiReady = setup;
-    if (!document.querySelector(`script[src="${SPOTIFY_IFRAME_API}"]`)) {
-      const script = document.createElement("script");
-      script.src = SPOTIFY_IFRAME_API;
-      script.async = true;
-      document.body.appendChild(script);
-    }
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
+  // Música do convite: arquivo próprio em loop. Começa no toque de abrir
+  // o envelope (gesto que libera o áudio no celular) e repete sem parar.
   const playMusic = () => {
-    if (controllerRef.current) controllerRef.current.play();
-    else pendingPlayRef.current = true;
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.play().catch(() => {
+      // Se o navegador bloquear, o botão flutuante "Tocar música" resolve.
+    });
   };
 
   const toggleMusic = () => {
-    if (controllerRef.current) controllerRef.current.togglePlay();
-    else playMusic();
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) playMusic();
+    else audio.pause();
   };
 
   const openInvite = () => {
@@ -348,7 +290,7 @@ function Index() {
               de celebrar um novo capítulo. Venha viver essa noite comigo!”
             </p>
 
-            {/* Música: crédito discreto; o player fica oculto e o controle é o botão flutuante */}
+            {/* Música: crédito discreto; o controle é o botão flutuante */}
             <p className="mt-8 text-xs font-semibold tracking-wide text-white/90">
               ♪ Love Story – Piano Cover · Andy Morris
             </p>
@@ -505,13 +447,15 @@ function Index() {
         </footer>
       </main>
 
-      {/* Player do Spotify (oculto visualmente; controlado pela iFrame API) */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed bottom-0 right-0 -z-10 h-20 w-80 max-w-full opacity-0"
-      >
-        <div ref={spotifyMountRef} />
-      </div>
+      {/* Música do convite em loop (arquivo próprio, sem depender de player externo) */}
+      <audio
+        ref={audioRef}
+        src={MUSIC_SRC}
+        loop
+        preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      />
 
       {/* Botão flutuante de pausar/tocar a música */}
       {stage !== "closed" && (
