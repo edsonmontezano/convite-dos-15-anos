@@ -579,11 +579,11 @@ function Index() {
           type="button"
           onClick={toggleMusic}
           aria-label={isPlaying ? "Pausar música" : "Tocar música"}
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full border border-silver-light/80 bg-navy/95 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-white shadow-frost backdrop-blur transition hover:bg-navy-soft active:scale-[0.98]"
+          title={isPlaying ? "Pausar música" : "Tocar música"}
+          className="fixed bottom-5 right-5 z-50 flex h-16 w-16 items-center justify-center rounded-full border border-silver-light/80 bg-navy/95 p-0 text-white shadow-frost backdrop-blur transition hover:bg-navy-soft active:scale-[0.98]"
           style={{ marginBottom: "env(safe-area-inset-bottom)" }}
         >
-          <span aria-hidden className="text-[11px] leading-none">{isPlaying ? "❚❚" : "▶"}</span>
-          {isPlaying ? "Pausar música" : "Tocar música"}
+          <span aria-hidden className="text-base leading-none">{isPlaying ? "❚❚" : "▶"}</span>
         </button>
       )}
     </div>
