@@ -245,7 +245,7 @@ function Index() {
     }, 1700);
   };
 
-  const gifts = ["Maquiagem", "Bolsas", "Acessórios", "Livros", "Artigos de papelaria", "Pix (a definir)"];
+  const gifts = ["Maquiagem", "Bolsas e acessórios", "Livros e papelaria", "Pix (a definir)"];
 
   const btnDark =
     "inline-block rounded-full border border-silver/70 bg-navy px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white shadow-frost transition duration-300 hover:-translate-y-0.5 hover:bg-navy-soft hover:shadow-lg active:scale-[0.98]";
@@ -304,8 +304,8 @@ function Index() {
             <button type="button" onClick={openInvite} className={`${btnLight} relative z-10 mt-12`}>
               Abrir o convite
             </button>
-            <p className="relative z-10 mt-5 max-w-xs text-[11px] font-light leading-relaxed tracking-wide text-white/70">
-              Ao abrir, a música do convite começa a tocar.
+            <p className="relative z-10 mt-5 text-[11px] font-light tracking-wide text-white/70">
+              A música começa ao abrir.
             </p>
           </div>
         </div>
@@ -324,7 +324,7 @@ function Index() {
             <div aria-hidden className="silver-line mt-5 h-px" />
 
             <p className="mt-14 text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
-              Com muita alegria, convidamos você
+              Convidamos você
             </p>
             <h2 className="font-script text-glow mt-5 text-[clamp(2.6rem,12vw,5rem)] leading-[1.12]">
               Manuela
@@ -338,8 +338,7 @@ function Index() {
             </div>
 
             <p className="mx-auto mt-10 max-w-md text-sm font-light leading-[1.9] text-white/85">
-              Como a neve que cai suave e transforma tudo em magia, chegou o momento
-              de celebrar um novo capítulo. Venha viver essa noite comigo.
+              Uma noite de neve, música e magia. Venha celebrar comigo.
             </p>
 
             <div aria-hidden className="silver-line mt-12 h-px" />
@@ -370,12 +369,7 @@ function Index() {
             <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:items-start">
               <CalendarMarch2027 />
               <div>
-                <p className="text-sm font-light leading-[1.9] text-ink-soft">
-                  No sábado, <strong className="font-semibold text-navy">6 de março de 2027</strong>,
-                  às <strong className="font-semibold text-navy">19h</strong>, celebramos os
-                  15 anos de Manuela Andrade. Guarde a data.
-                </p>
-                <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
                   Contagem regressiva
                 </p>
                 {countdown.done ? (
@@ -420,9 +414,6 @@ function Index() {
               >
                 Reservar esta data
               </a>
-              <p className="mt-3 text-[11px] font-light text-ink-soft">
-                Adicione ao seu Google Agenda
-              </p>
             </div>
           </div>
         </section>
@@ -431,34 +422,20 @@ function Index() {
         <section className="reveal bg-soft-alt px-6 py-20 text-center sm:px-10">
           <div className="mx-auto max-w-2xl">
             <SectionHead num="02" label="Onde será" title="O Local" />
-            <div className="mt-10 grid gap-10 sm:grid-cols-2">
-              <div>
-                <p className="font-caps text-xl font-semibold uppercase leading-snug tracking-[0.08em] text-navy">
-                  Colonial Garden
-                  <br />
-                  D' Festas e Eventos
-                </p>
-                <p className="mt-5 text-sm font-light leading-[1.9] text-ink-soft">
-                  Av. Presidente Kennedy, 655
-                  <br />
-                  Centro, São Gonçalo/RJ
-                  <br />
-                  Ao lado do Clube Mauá
-                </p>
-              </div>
-              <div className="sm:border-l sm:border-silver sm:pl-10">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-soft">
-                  Quando
-                </p>
-                <p className="mt-3 text-sm font-light leading-[1.9] text-ink-soft">
-                  Sábado, 6 de março de 2027
-                  <br />
-                  Recepção a partir das 19h
-                </p>
-                <a href={MAPS_URL} target="_blank" rel="noreferrer" className={`${btnDark} mt-7`}>
-                  Ver localização
-                </a>
-              </div>
+            <div className="mt-10 flex flex-col items-center text-center">
+              <p className="font-caps text-xl font-semibold uppercase leading-snug tracking-[0.08em] text-navy">
+                Colonial Garden
+                <br />
+                D' Festas e Eventos
+              </p>
+              <p className="mt-5 text-sm font-light leading-[1.9] text-ink-soft">
+                Av. Presidente Kennedy, 655 · Centro, São Gonçalo/RJ
+                <br />
+                Ao lado do Clube Mauá
+              </p>
+              <a href={MAPS_URL} target="_blank" rel="noreferrer" className={`${btnDark} mt-8`}>
+                Ver localização
+              </a>
             </div>
           </div>
         </section>
@@ -466,11 +443,10 @@ function Index() {
         {/* 03 — Confirmação */}
         <section className="reveal px-6 py-20 text-center sm:px-10">
           <div className="mx-auto max-w-2xl">
-            <SectionHead num="03" label="Sua presença é essencial" title="Confirme sua Presença" />
+            <SectionHead num="03" label="Confirme" title="Confirme sua Presença" />
             <div className="mt-8 flex flex-col items-center gap-8 text-center">
               <p className="mx-auto max-w-sm text-sm font-light leading-[1.9] text-ink-soft">
-                Para organizarmos tudo com carinho, confirme sua presença pelo
-                formulário. É rápido e nos ajuda muito.
+                Confirme pelo formulário — é rapidinho.
               </p>
               <div className="shrink-0">
                 <a
@@ -497,8 +473,7 @@ function Index() {
           <div className="mx-auto max-w-2xl">
             <SectionHead num="04" label="Com carinho" title="Dica de Presente" />
             <p className="mx-auto mt-8 max-w-md text-sm font-light leading-[1.9] text-ink-soft">
-              Sua presença já é o maior presente. Estas são sugestões que a
-              Manuela vai amar:
+              Sua presença já é o maior presente. Algumas sugestões:
             </p>
             <ol className="mt-8 border-t border-silver">
               {gifts.map((g, i) => (
@@ -524,7 +499,7 @@ function Index() {
                 <strong className="font-semibold text-navy">
                   alérgica a creme corporal e a perfume
                 </strong>
-                . Por favor, evite esses itens para cuidarmos bem dela. Obrigada pela compreensão.
+                — por favor, evite esses itens.
               </p>
             </div>
           </div>
@@ -543,9 +518,8 @@ function Index() {
                 </p>
                 <p className="mx-auto mt-6 max-w-sm text-sm font-light leading-[1.9] text-ink-soft">
                   Sugerimos traje{" "}
-                  <strong className="font-semibold text-navy">esporte fino</strong>, que é
-                  ideal para este dia especial. Assim, todos poderão se sentir
-                  confortáveis e em sintonia com a festa.
+                  <strong className="font-semibold text-navy">esporte fino</strong>,
+                  confortável e em sintonia com a festa.
                 </p>
               </div>
               <div className="sm:border-l sm:border-silver sm:pl-10">
@@ -557,7 +531,7 @@ function Index() {
                   <strong className="font-semibold text-navy underline decoration-ice-deep decoration-1 underline-offset-4">
                     não use nenhum tom de azul
                   </strong>
-                  . O azul é a cor da debutante nesta noite tão especial.
+                  — o azul é a cor da debutante.
                 </p>
               </div>
             </div>
@@ -577,10 +551,6 @@ function Index() {
             <div aria-hidden className="mx-auto mt-10 silver-line h-px w-20" />
             <p className="font-caps mt-8 text-sm uppercase tracking-[0.4em]">
               06 · 03 · 2027 — 19h
-            </p>
-            <p className="mx-auto mt-6 max-w-sm text-sm font-light leading-[1.9] text-white/80">
-              Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655,
-              Centro, São Gonçalo/RJ (ao lado do Clube Mauá).
             </p>
           </div>
         </section>
