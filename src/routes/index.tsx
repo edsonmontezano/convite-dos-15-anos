@@ -609,7 +609,9 @@ function Index() {
             </h2>
             <div className="mt-8 flex items-center justify-center gap-4">
               <span aria-hidden className="silver-line h-px w-12" />
-              <p className="font-caps text-base uppercase tracking-[0.5em]">Meus 15 anos</p>
+              <p className="font-caps text-center text-base uppercase tracking-[0.5em] [text-indent:0.5em]">
+                Meus 15 anos
+              </p>
               <span aria-hidden className="silver-line h-px w-12" />
             </div>
 
@@ -727,6 +729,10 @@ function Index() {
               <p className="mx-auto rounded-full border border-silver bg-white px-6 py-3 text-center text-[11px] font-semibold uppercase tracking-[0.25em] text-navy shadow-frost">
                 Confirme sua presença até{" "}
                 <span className="silver-text">15 de fevereiro de 2027</span>
+              </p>
+              <p className="mx-auto -mt-4 max-w-sm text-center text-xs font-light leading-[1.8] text-ink-soft">
+                Caso só consiga confirmar mais para frente, por favor, comunique à
+                debutante.
               </p>
               <div className="shrink-0">
                 <a
