@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 // TODO(Edson): troque "#" pelo link real do formulário do Google quando ele estiver pronto.
 const GOOGLE_FORM_URL = "#";
@@ -101,6 +101,260 @@ function Snowfall({ count = 26 }: { count?: number }) {
         @media (prefers-reduced-motion: reduce){.snowflake{animation:none;display:none}}
       `}</style>
     </div>
+  );
+}
+
+
+/* Logo escolhida (variação 2): M-floco de neve dentro do floco hexagonal maior.
+   Ajuste do Edson: traços do M mais grossos, meio que um negrito, sem perder a elegância. */
+type LogoTheme = {
+  main: string;
+  mid: string;
+  branch: string;
+  accent: string;
+  glow: number;
+};
+
+const LOGO_THEMES: Record<"dark" | "light", LogoTheme> = {
+  dark: { main: "#eef4fb", mid: "#c9dcee", branch: "#a9c6e2", accent: "#d7e6f5", glow: 0.24 },
+  light: { main: "#1d4a78", mid: "#3d6ea3", branch: "#7fa8cc", accent: "#5d84ad", glow: 0.12 },
+};
+
+const logoRound = (v: number) => Math.round(v * 10) / 10;
+const logoPolar = (cx: number, cy: number, r: number, deg: number): [number, number] => {
+  const rad = (deg * Math.PI) / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+};
+
+function LogoLine({
+  x1, y1, x2, y2, w, color, opacity,
+}: {
+  x1: number; y1: number; x2: number; y2: number; w: number; color: string; opacity?: number;
+}) {
+  return (
+    <line
+      x1={logoRound(x1)} y1={logoRound(y1)} x2={logoRound(x2)} y2={logoRound(y2)}
+      stroke={color} strokeWidth={w} strokeLinecap="round" opacity={opacity}
+    />
+  );
+}
+
+function LogoDiamond({ cx, cy, r, color }: { cx: number; cy: number; r: number; color: string }) {
+  const points = [cx, cy - r, cx + r * 0.72, cy, cx, cy + r, cx - r * 0.72, cy]
+    .map(logoRound)
+    .join(",");
+  return <polygon points={points} fill={color} />;
+}
+
+function LogoMiniFlake({
+  cx, cy, r, color, w = 2.2,
+}: {
+  cx: number; cy: number; r: number; color: string; w?: number;
+}) {
+  return (
+    <g>
+      {Array.from({ length: 6 }, (_, i) => {
+        const angle = -90 + i * 60;
+        const tip = logoPolar(cx, cy, r, angle);
+        const mid = logoPolar(cx, cy, r * 0.58, angle);
+        return (
+          <g key={i}>
+            <LogoLine x1={cx} y1={cy} x2={tip[0]} y2={tip[1]} w={w} color={color} />
+            {[-38, 38].map((off) => {
+              const end = logoPolar(mid[0], mid[1], r * 0.4, angle + off);
+              return (
+                <LogoLine
+                  key={off} x1={mid[0]} y1={mid[1]} x2={end[0]} y2={end[1]}
+                  w={w * 0.85} color={color}
+                />
+              );
+            })}
+          </g>
+        );
+      })}
+      <circle cx={cx} cy={cy} r={Math.max(1.8, r * 0.16)} fill={color} />
+    </g>
+  );
+}
+
+function LogoBranch({
+  x, y, angle, len, color, w,
+}: {
+  x: number; y: number; angle: number; len: number; color: string; w: number;
+}) {
+  const tip = logoPolar(x, y, len, angle);
+  return (
+    <g>
+      <LogoLine x1={x} y1={y} x2={tip[0]} y2={tip[1]} w={w} color={color} />
+      {[0.5, 0.78].map((t, idx) => {
+        const p = logoPolar(x, y, len * t, angle);
+        const sub = len * (idx === 0 ? 0.34 : 0.26);
+        return (
+          <g key={t}>
+            {[-42, 42].map((off) => {
+              const end = logoPolar(p[0], p[1], sub, angle + off);
+              return (
+                <LogoLine
+                  key={off} x1={p[0]} y1={p[1]} x2={end[0]} y2={end[1]}
+                  w={w * 0.8} color={color}
+                />
+              );
+            })}
+          </g>
+        );
+      })}
+      <circle cx={logoRound(tip[0])} cy={logoRound(tip[1])} r={w * 0.75} fill={color} />
+    </g>
+  );
+}
+
+function ManuelaLogo({
+  theme = "dark",
+  className = "",
+}: {
+  theme?: "dark" | "light";
+  className?: string;
+}) {
+  const t = LOGO_THEMES[theme];
+  const gradientId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+
+  // Geometria interna do M (mesma caixa da prévia de logos), com traço reforçado.
+  const x1 = 55;
+  const x2 = 205;
+  const top = 42;
+  const bottom = 174;
+  const valleyY = 122;
+  const cx = (x1 + x2) / 2;
+  const height = bottom - top;
+  const mainW = 9.2; // antes: 6.4 — M mais grosso, presença de negrito
+  const branchLen = (x2 - x1) * 0.115;
+  const branchW = Math.max(2.5, mainW * 0.38);
+  const miniR = 15;
+  const mPath = `M${x1},${bottom} L${x1},${top} L${cx},${valleyY} L${x2},${top} L${x2},${bottom}`;
+  const diagAngleL = (Math.atan2(valleyY - top, cx - x1) * 180) / Math.PI;
+  const diagAngleR = (Math.atan2(valleyY - top, cx - x2) * 180) / Math.PI;
+  const pendantY = valleyY + miniR * 1.9;
+
+  const hexCx = 150;
+  const hexCy = 130;
+  const hexR = 112;
+  const hexAngles = [-90, -30, 30, 90, 150, 210];
+
+  return (
+    <svg
+      viewBox="0 0 300 262"
+      role="img"
+      aria-label="Logo da Manuela: M floco de neve dentro de um floco de neve hexagonal"
+      className={className}
+    >
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={t.main} />
+          <stop offset="0.55" stopColor={t.mid} />
+          <stop offset="1" stopColor={t.branch} />
+        </linearGradient>
+      </defs>
+
+      {/* Floco hexagonal maior */}
+      {[0.44, 0.68].map((rf, idx) => (
+        <polygon
+          key={rf}
+          points={hexAngles
+            .map((a) => logoPolar(hexCx, hexCy, hexR * rf, a).map(logoRound).join(","))
+            .join(" ")}
+          fill="none"
+          stroke={t.branch}
+          strokeWidth={idx === 0 ? 1.4 : 1.7}
+          opacity={idx === 0 ? 0.4 : 0.6}
+        />
+      ))}
+      {hexAngles.map((a) => {
+        const start = logoPolar(hexCx, hexCy, hexR * 0.16, a);
+        const tip = logoPolar(hexCx, hexCy, hexR, a);
+        const vertex = logoPolar(hexCx, hexCy, hexR * 0.68, a);
+        const between = logoPolar(hexCx, hexCy, hexR * 0.9, a + 30);
+        return (
+          <g key={a}>
+            <LogoLine x1={start[0]} y1={start[1]} x2={tip[0]} y2={tip[1]} w={2.2} color={t.branch} opacity={0.9} />
+            {([[0.56, 0.19], [0.79, 0.14]] as const).map(([rf, lf]) => {
+              const p = logoPolar(hexCx, hexCy, hexR * rf, a);
+              return (
+                <g key={rf}>
+                  {[-40, 40].map((off) => {
+                    const end = logoPolar(p[0], p[1], hexR * lf, a + off);
+                    return (
+                      <LogoLine
+                        key={off} x1={p[0]} y1={p[1]} x2={end[0]} y2={end[1]}
+                        w={1.8} color={t.branch} opacity={0.9}
+                      />
+                    );
+                  })}
+                </g>
+              );
+            })}
+            <LogoDiamond cx={vertex[0]} cy={vertex[1]} r={4.2} color={t.accent} />
+            <LogoMiniFlake cx={tip[0]} cy={tip[1]} r={hexR * 0.105} color={t.accent} w={1.8} />
+            <circle cx={logoRound(between[0])} cy={logoRound(between[1])} r={2.4} fill={t.accent} opacity={0.8} />
+          </g>
+        );
+      })}
+
+      {/* M-floco central, com traços reforçados */}
+      <g transform="translate(59,55) scale(0.7)">
+        <path
+          d={mPath}
+          fill="none"
+          stroke={t.branch}
+          strokeWidth={mainW * 2.15}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity={t.glow}
+        />
+        {[0.2, 0.4, 0.6, 0.8].map((f) => {
+          const y = top + f * height;
+          return (
+            <g key={f}>
+              <LogoBranch x={x1} y={y} angle={-138} len={branchLen} color={t.branch} w={branchW} />
+              <LogoBranch x={x1} y={y} angle={-42} len={branchLen * 0.88} color={t.branch} w={branchW} />
+              <LogoBranch x={x2} y={y} angle={-42} len={branchLen} color={t.branch} w={branchW} />
+              <LogoBranch x={x2} y={y} angle={-138} len={branchLen * 0.88} color={t.branch} w={branchW} />
+            </g>
+          );
+        })}
+        {[0.26, 0.5, 0.74].map((f, idx) => {
+          const len = branchLen * (1 - idx * 0.14);
+          const lx = x1 + (cx - x1) * f;
+          const rx = x2 + (cx - x2) * f;
+          const y = top + (valleyY - top) * f;
+          return (
+            <g key={f}>
+              <LogoBranch x={lx} y={y} angle={diagAngleL - 90} len={len} color={t.branch} w={branchW * 0.92} />
+              <LogoBranch x={lx} y={y} angle={diagAngleL + 90} len={len * 0.85} color={t.branch} w={branchW * 0.92} />
+              <LogoBranch x={rx} y={y} angle={diagAngleR - 90} len={len * 0.85} color={t.branch} w={branchW * 0.92} />
+              <LogoBranch x={rx} y={y} angle={diagAngleR + 90} len={len} color={t.branch} w={branchW * 0.92} />
+            </g>
+          );
+        })}
+        <path
+          d={mPath}
+          fill="none"
+          stroke={`url(#${gradientId})`}
+          strokeWidth={mainW}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <LogoMiniFlake cx={x1} cy={top} r={miniR} color={t.accent} w={branchW} />
+        <LogoMiniFlake cx={x2} cy={top} r={miniR} color={t.accent} w={branchW} />
+        <LogoDiamond cx={x1} cy={bottom} r={miniR * 0.58} color={t.accent} />
+        <LogoDiamond cx={x2} cy={bottom} r={miniR * 0.58} color={t.accent} />
+        <LogoDiamond cx={cx} cy={valleyY} r={miniR * 0.62} color={t.main} />
+        <LogoLine
+          x1={cx} y1={valleyY + miniR * 0.7} x2={cx} y2={pendantY - miniR * 0.72}
+          w={branchW * 0.8} color={t.branch} opacity={0.85}
+        />
+        <LogoMiniFlake cx={cx} cy={pendantY} r={miniR * 0.78} color={t.accent} w={branchW * 0.92} />
+      </g>
+    </svg>
   );
 }
 
@@ -317,7 +571,7 @@ function Index() {
                 <span className="envelope-flap-wrap">
                   <span className="envelope-flap" />
                 </span>
-                <span className="envelope-seal font-script">M</span>
+                <span className="envelope-seal"><ManuelaLogo className="h-[88%] w-[88%]" /></span>
               </span>
             </button>
 
@@ -343,7 +597,8 @@ function Index() {
             </div>
             <div aria-hidden className="silver-line mt-5 h-px" />
 
-            <p className="mt-14 text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
+            <ManuelaLogo className="mx-auto mt-10 w-[min(168px,44vw)]" />
+            <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
               Convidamos você
             </p>
             <h2 className="font-script text-glow mt-5 text-[clamp(2.6rem,12vw,5rem)] leading-[1.12]">
@@ -570,7 +825,8 @@ function Index() {
         <section className="relative overflow-hidden bg-soft-night px-6 py-24 text-white sm:px-10">
           <Snowfall count={40} />
           <div className="relative z-10 mx-auto max-w-2xl text-center">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
+            <ManuelaLogo className="mx-auto w-[min(138px,38vw)]" />
+            <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
               Manuela Andrade · 15 anos
             </p>
             <p className="font-script text-glow mt-8 text-[clamp(2.4rem,11vw,4.2rem)] leading-[1.15]">
