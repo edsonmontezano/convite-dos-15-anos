@@ -62,7 +62,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "Envelope azul com neve e lacre prateado — Manuela Andrade, 15 anos, 06.03.2027.",
+        content: "Manuela Andrade de vestido azul — 15 anos, 06.03.2027 às 19h.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Manuela Andrade – 15 anos" },
