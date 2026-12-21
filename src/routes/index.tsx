@@ -6,6 +6,17 @@ const GOOGLE_FORM_URL = "#";
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ");
+const GOOGLE_CALENDAR_URL =
+  "https://calendar.google.com/calendar/render?" +
+  new URLSearchParams({
+    action: "TEMPLATE",
+    text: "15 anos da Manuela Andrade",
+    dates: "20270306T220000Z/20270307T020000Z",
+    details:
+      "Convite para os 15 anos de Manuela Andrade. Dress code: esporte fino. Pedido especial: não usar nenhum tom de azul.",
+    location:
+      "Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ",
+  }).toString();
 const MUSIC_SRC = "/love-story-piano-cover.mp3";
 const PARTY_DATE = new Date("2027-03-06T19:00:00-03:00");
 
@@ -234,7 +245,7 @@ function Index() {
     }, 1700);
   };
 
-  const gifts = ["Perfumes", "Maquiagem", "Bolsas", "Acessórios", "Livros", "Pix (a definir)"];
+  const gifts = ["Maquiagem", "Bolsas", "Acessórios", "Livros", "Artigos de papelaria", "Pix (a definir)"];
 
   const btnDark =
     "inline-block rounded-full border border-silver/70 bg-navy px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white shadow-frost transition duration-300 hover:-translate-y-0.5 hover:bg-navy-soft hover:shadow-lg active:scale-[0.98]";
@@ -400,6 +411,19 @@ function Index() {
                 )}
               </div>
             </div>
+            <div className="mt-12 text-center">
+              <a
+                href={GOOGLE_CALENDAR_URL}
+                target="_blank"
+                rel="noreferrer"
+                className={btnDark}
+              >
+                Reservar esta data
+              </a>
+              <p className="mt-3 text-[11px] font-light text-ink-soft">
+                Adicione ao seu Google Agenda
+              </p>
+            </div>
           </div>
         </section>
 
@@ -471,10 +495,10 @@ function Index() {
         {/* 04 — Presentes */}
         <section className="reveal bg-soft-alt px-6 py-20 text-center sm:px-10">
           <div className="mx-auto max-w-2xl">
-            <SectionHead num="04" label="Se quiser presentear" title="Dica de Presente" />
+            <SectionHead num="04" label="Com carinho" title="Dica de Presente" />
             <p className="mx-auto mt-8 max-w-md text-sm font-light leading-[1.9] text-ink-soft">
-              Sua presença já é o maior presente. Mas, se quiser presentear,
-              estas são sugestões que a Manuela vai amar:
+              Sua presença já é o maior presente. Estas são sugestões que a
+              Manuela vai amar:
             </p>
             <ol className="mt-8 border-t border-silver">
               {gifts.map((g, i) => (
@@ -496,8 +520,11 @@ function Index() {
                 Um pedido com carinho
               </p>
               <p className="mt-3 text-sm font-light leading-[1.9] text-ink">
-                A Manuela é <strong className="font-semibold text-navy">alérgica a creme corporal</strong>.
-                Por favor, evite esse item para cuidarmos bem dela. Obrigada pela compreensão.
+                A Manuela é{" "}
+                <strong className="font-semibold text-navy">
+                  alérgica a creme corporal e a perfume
+                </strong>
+                . Por favor, evite esses itens para cuidarmos bem dela. Obrigada pela compreensão.
               </p>
             </div>
           </div>
