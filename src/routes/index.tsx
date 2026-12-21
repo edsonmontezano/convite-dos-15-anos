@@ -4,8 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 // TODO(Edson): troque "#" pelo link real do formulário do Google quando ele estiver pronto.
 const GOOGLE_FORM_URL = "#";
 const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=" +
+  "https://www.google.com/maps/dir/?api=1&destination=" +
   encodeURIComponent("Colonial Garden D' Festas e Eventos, Av. Presidente Kennedy, 655, Centro, São Gonçalo/RJ");
+// TODO(Edson): quando publicar, inclua o link final do convite no fim desta mensagem.
+const WHATSAPP_SHARE_URL =
+  "https://wa.me/?text=" +
+  encodeURIComponent(
+    "Você é nosso convidado para os 15 anos da Manuela Andrade! Sábado, 06/03/2027, às 19h, no Colonial Garden D' Festas e Eventos, em São Gonçalo. Uma noite de neve, música e magia — espero por você!",
+  );
 const GOOGLE_CALENDAR_URL =
   "https://calendar.google.com/calendar/render?" +
   new URLSearchParams({
@@ -35,6 +41,20 @@ export const Route = createFileRoute("/")({
         content: "Você é nosso convidado! 06/03/2027, às 19h, Colonial Garden D' Festas e Eventos – Centro, São Gonçalo/RJ.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/og-convite-manuela.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Envelope azul com neve e lacre prateado — Manuela Andrade, 15 anos, 06.03.2027.",
+      },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Manuela Andrade – 15 anos" },
+      {
+        name: "twitter:description",
+        content: "Você é nosso convidado! 06/03/2027, às 19h, Colonial Garden D' Festas e Eventos – Centro, São Gonçalo/RJ.",
+      },
+      { name: "twitter:image", content: "/og-convite-manuela.jpg" },
     ],
   }),
   component: Index,
@@ -434,7 +454,7 @@ function Index() {
                 Ao lado do Clube Mauá
               </p>
               <a href={MAPS_URL} target="_blank" rel="noreferrer" className={`${btnDark} mt-8`}>
-                Ver localização
+                Traçar rota até lá
               </a>
             </div>
           </div>
@@ -464,6 +484,14 @@ function Index() {
                   </p>
                 )}
               </div>
+              <a
+                href={WHATSAPP_SHARE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block rounded-full border border-silver bg-white px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-navy shadow-frost transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98]"
+              >
+                Compartilhar no WhatsApp
+              </a>
             </div>
           </div>
         </section>
