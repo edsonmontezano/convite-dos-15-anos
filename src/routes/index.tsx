@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import manuelaPhoto from "../assets/manuela.jpg";
 
 // TODO(Edson): troque "#" pelo link real do formulário do Google quando ele estiver pronto.
 const GOOGLE_FORM_URL =
@@ -696,6 +697,27 @@ function Index() {
               Música · Love Story – Piano Cover · Andy Morris
             </p>
           </div>
+        </section>
+
+        {/* Retrato da debutante */}
+        <section className="reveal px-6 py-16 text-center sm:px-10">
+          <figure className="mx-auto max-w-[420px]">
+            <div className="rounded-[2rem] bg-gradient-to-b from-silver-light via-ice-soft to-silver p-[6px] shadow-[0_30px_60px_-25px_rgba(36,58,94,0.55)]">
+              <img
+                src={manuelaPhoto}
+                alt="Manuela Andrade com vestido azul claro de debutante"
+                loading="lazy"
+                className="aspect-[2/3] w-full rounded-[calc(2rem-6px)] object-cover object-[50%_22%]"
+              />
+            </div>
+            <figcaption className="mt-6 flex items-center justify-center gap-4">
+              <span aria-hidden className="silver-line h-px w-10" />
+              <span className="font-caps text-[11px] uppercase tracking-[0.35em] [text-indent:0.35em] text-ink-soft">
+                Manuela Andrade · 15 anos
+              </span>
+              <span aria-hidden className="silver-line h-px w-10" />
+            </figcaption>
+          </figure>
         </section>
 
         {/* 01 — Save the Date */}
