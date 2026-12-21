@@ -39,7 +39,11 @@ Uma página reservada, com acesso por senha, mostrando a lista de confirmações
 
 ## Música
 
-A música toca a partir do toque no envelope (celulares não permitem som antes de um toque). Uso a música do print do Spotify assim que o arquivo de áudio for enviado; até lá, o convite fica com um instrumental suave no clima de inverno, fácil de trocar depois.
+Música escolhida: **"Love Story – Piano Cover", de Andy Morris** (1min24, a do print do Spotify).
+
+- Ela começa a tocar no toque do envelope (celulares não permitem som antes de um toque) e fica repetindo, com botão para pausar.
+- O print mostra qual é a música, mas não traz o som, e não é possível tirar o áudio de dentro do Spotify. Para tocar exatamente essa gravação, é preciso enviar o arquivo de áudio dela (mp3, por exemplo).
+- Enquanto o arquivo não chega, o convite fica com um piano suave e romântico no mesmo clima, criado para o site, e a troca depois é imediata.
 
 ## Inspiração no site de referência
 
