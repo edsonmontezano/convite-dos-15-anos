@@ -116,9 +116,11 @@ type LogoTheme = {
   glow: number;
 };
 
-const LOGO_THEMES: Record<"dark" | "light", LogoTheme> = {
+const LOGO_THEMES: Record<"dark" | "light" | "silver", LogoTheme> = {
   dark: { main: "#eef4fb", mid: "#c9dcee", branch: "#a9c6e2", accent: "#d7e6f5", glow: 0.24 },
   light: { main: "#1d4a78", mid: "#3d6ea3", branch: "#7fa8cc", accent: "#5d84ad", glow: 0.12 },
+  // Logo principal em prata (hero e encerramento), destacando sobre o fundo serenity
+  silver: { main: "#f4f7fa", mid: "#c7d0dd", branch: "#8b9db4", accent: "#dde5ee", glow: 0.34 },
 };
 
 const logoRound = (v: number) => Math.round(v * 10) / 10;
@@ -213,7 +215,7 @@ function ManuelaLogo({
   theme = "dark",
   className = "",
 }: {
-  theme?: "dark" | "light";
+  theme?: "dark" | "light" | "silver";
   className?: string;
 }) {
   const t = LOGO_THEMES[theme];
@@ -621,7 +623,7 @@ function Index() {
             </div>
             <div aria-hidden className="silver-line mt-5 h-px" />
 
-            <ManuelaLogo className="mx-auto mt-10 w-[min(168px,44vw)]" />
+            <ManuelaLogo theme="silver" className="mx-auto mt-10 w-[min(168px,44vw)]" />
             <h2 className="font-script text-glow mt-8 text-[clamp(2.6rem,12vw,5rem)] leading-[1.12]">
               Manuela
               <br />
@@ -853,7 +855,7 @@ function Index() {
         <section className="relative overflow-hidden bg-soft-night px-6 py-24 text-white sm:px-10">
           <Snowfall count={40} />
           <div className="relative z-10 mx-auto max-w-2xl text-center">
-            <ManuelaLogo className="mx-auto w-[min(138px,38vw)]" />
+            <ManuelaLogo theme="silver" className="mx-auto w-[min(138px,38vw)]" />
             <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.45em] text-ice-soft">
               Manuela Andrade · 15 anos
             </p>

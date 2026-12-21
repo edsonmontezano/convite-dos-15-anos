@@ -99,15 +99,15 @@
   --ice-soft: oklch(0.83 0.05 245);
   --ice-pale: oklch(0.945 0.025 230);
   --frost: oklch(0.985 0.008 235);
-  --silver: oklch(0.82 0.018 255);
-  --silver-light: oklch(0.9 0.012 255);
-  --silver-deep: oklch(0.66 0.025 255);
+  --silver: oklch(0.72 0.022 255);
+  --silver-light: oklch(0.83 0.016 255);
+  --silver-deep: oklch(0.54 0.03 255);
   --gradient-silver: linear-gradient(90deg, transparent, var(--silver-deep) 18%, var(--silver-light) 50%, var(--silver) 82%, transparent);
   --ink: oklch(0.34 0.075 258);
   --ink-soft: oklch(0.47 0.07 256);
   /* Editorial adulto: azul profundo e marfim */
-  --navy: oklch(0.27 0.07 262);
-  --navy-soft: oklch(0.36 0.08 260);
+  --navy: oklch(0.35 0.075 260);
+  --navy-soft: oklch(0.44 0.08 258);
   --ivory: oklch(0.978 0.006 90);
 
   --background: var(--ice-pale);
@@ -146,9 +146,9 @@
   --gradient-sky: linear-gradient(180deg, var(--ice-deep) 0%, var(--ice-mid) 38%, var(--ice-soft) 72%, var(--ice-pale) 100%);
   --gradient-frost: linear-gradient(180deg, var(--ice-pale) 0%, var(--ice-soft) 100%);
   --gradient-night: linear-gradient(180deg, oklch(0.56 0.1 260) 0%, var(--ice-deep) 55%, var(--ice-soft) 100%);
-  /* Editorial suavizado: azul profundo com respiro de luz, sem perder elegância */
-  --gradient-soft-night: radial-gradient(120% 90% at 50% 0%, oklch(0.42 0.09 258) 0%, var(--navy) 55%, oklch(0.22 0.065 262) 100%);
-  --gradient-soft-alt: linear-gradient(180deg, var(--ice-pale) 0%, color-mix(in oklab, var(--ice-soft) 45%, white) 100%);
+  /* Azul serenity: fundo mais claro e sereno, sem lavar o contraste do branco/prata */
+  --gradient-soft-night: radial-gradient(120% 90% at 50% 0%, oklch(0.53 0.085 258) 0%, var(--navy) 55%, oklch(0.3 0.07 260) 100%);
+  --gradient-soft-alt: linear-gradient(180deg, var(--ice-pale) 0%, color-mix(in oklab, var(--ice-soft) 30%, white) 100%);
   --shadow-frost: 0 20px 50px -20px color-mix(in oklab, var(--ink) 45%, transparent);
   --shadow-glow: 0 0 40px color-mix(in oklab, var(--frost) 80%, transparent);
 }
